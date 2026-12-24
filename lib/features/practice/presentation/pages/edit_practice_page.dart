@@ -33,7 +33,7 @@ class EditPracticePage extends StatelessWidget {
 
   Future<void> _save(BuildContext context, PracticeFormValues values) async {
     values.applyTo(goal);
-    await repository.addGoal(goal);
+    await repository.updateGoal(goal);
     if (context.mounted) Navigator.pop(context);
   }
 

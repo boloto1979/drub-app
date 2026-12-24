@@ -20,6 +20,9 @@ class FakePracticeRepository extends Fake implements PracticeRepository {
   Future<void> addGoal(PracticeGoal goal) async => saved = goal;
 
   @override
+  Future<void> updateGoal(PracticeGoal goal) async => saved = goal;
+
+  @override
   Future<void> setAccumulation(PracticeGoal goal, int newTotal) async =>
       goal.currentCount = newTotal;
 

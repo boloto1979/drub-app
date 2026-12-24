@@ -21,6 +21,15 @@ class PracticeRepository {
   Future<void> addGoal(PracticeGoal goal) =>
       _isar.writeTxn(() => _isar.practiceGoals.put(goal));
 
+  Future<void> updateGoal(PracticeGoal goal) => _isar.writeTxn(() async {
+        final stored = await _isar.practiceGoals.get(goal.id);
+        final diff =
+            goal.currentCount - (stored?.currentCount ?? goal.currentCount);
+        if (diff > 0) goal.lastAccumulatedAt = DateTime.now();
+        await _isar.practiceGoals.put(goal);
+        if (diff != 0) await _record(goal, diff);
+      });
+
   Future<void> deleteGoal(int id) => _isar.writeTxn(() async {
         await _isar.practiceEntrys.filter().goalIdEqualTo(id).deleteAll();
         await _isar.practiceGoals.delete(id);
@@ -68,7 +77,14 @@ class PracticeRepository {
       final day = DateUtils.dateOnly(entry.date);
       countsByDay[day] = (countsByDay[day] ?? 0) + entry.count;
     }
-    return countsByDay.values.where((count) => count > 0).firstOrNull;
+
+    var pendingCorrection = 0;
+    for (final dayCount in countsByDay.values) {
+      final count = dayCount + pendingCorrection;
+      if (count > 0) return count;
+      pendingCorrection = count;
+    }
+    return null;
   }
 
   Future<void> addAccumulation(PracticeGoal goal, int count) async {
@@ -82,13 +98,7 @@ class PracticeRepository {
 
       await _isar.practiceGoals.put(goal);
 
-      await _isar.practiceEntrys.put(
-        PracticeEntry()
-          ..goalId = goal.id
-          ..practiceName = goal.practiceName
-          ..count = count
-          ..date = DateTime.now(),
-      );
+      await _record(goal, count);
     });
   }
 
@@ -106,15 +116,16 @@ class PracticeRepository {
 
       await _isar.practiceGoals.put(goal);
 
-      if (diff != 0) {
-        await _isar.practiceEntrys.put(
-          PracticeEntry()
-            ..goalId = goal.id
-            ..practiceName = goal.practiceName
-            ..count = diff
-            ..date = DateTime.now(),
-        );
-      }
+      if (diff != 0) await _record(goal, diff);
     });
   }
+
+  Future<void> _record(PracticeGoal goal, int count) =>
+      _isar.practiceEntrys.put(
+        PracticeEntry()
+          ..goalId = goal.id
+          ..practiceName = goal.practiceName
+          ..count = count
+          ..date = DateTime.now(),
+      );
 }

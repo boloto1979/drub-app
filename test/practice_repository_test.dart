@@ -49,6 +49,25 @@ void main() {
     expect((await repo.getAll()).map((g) => g.id), [other.id]);
   });
 
+  test('editing without changing the total adds no history', () async {
+    final goal = testGoal('Tara', current: 500);
+    await repo.addGoal(goal);
+    await repo.updateGoal(goal..practiceName = 'Tara Verde');
+
+    expect(await entries(), isEmpty);
+    expect((await repo.getAll()).single.practiceName, 'Tara Verde');
+    expect((await repo.getAll()).single.lastAccumulatedAt, isNull);
+  });
+
+  test('raising the total in the edit form counts as practice', () async {
+    final goal = testGoal('Tara', current: 500);
+    await repo.addGoal(goal);
+    await repo.updateGoal(goal..currentCount = 600);
+
+    expect((await entries()).single.count, 100);
+    expect((await repo.getAll()).single.lastAccumulatedAt, isNotNull);
+  });
+
   group('watchLastDayCount', () {
     late PracticeGoal goal;
 
@@ -78,10 +97,24 @@ void main() {
       expect(await lastDayCount(), 200);
     });
 
-    test('skips a day that only has corrections', () async {
+    test('applies a later correction to the day before it', () async {
       await addEntry(108, DateTime(2026, 2, 1));
       await addEntry(-8, DateTime(2026, 2, 2));
-      expect(await lastDayCount(), 108);
+      expect(await lastDayCount(), 100);
+    });
+
+    test('skips a day fully undone by corrections', () async {
+      await addEntry(500, DateTime(2026, 2, 1));
+      await addEntry(108, DateTime(2026, 2, 2));
+      await addEntry(-208, DateTime(2026, 2, 3));
+      expect(await lastDayCount(), 400);
+    });
+
+    test('follows a total changed in the edit form', () async {
+      await repo.addAccumulation(goal, 1056);
+      await repo.updateGoal(goal..currentCount = 300);
+      expect(await lastDayCount(), 300);
+      expect((await entries()).map((e) => e.count), [1056, -756]);
     });
 
     test('updates after a new accumulation', () async {
