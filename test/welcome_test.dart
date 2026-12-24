@@ -40,6 +40,18 @@ void main() {
     return backup;
   }
 
+  testWidgets('the phrase and both buttons fit a small phone', (tester) async {
+    await openWelcome(tester);
+    final title = tester.getRect(
+      find.textContaining('Cada mala conta.'),
+    );
+    final start = tester.getRect(find.text('Começar'));
+    final restore = tester.getRect(find.text('Já tenho um backup'));
+    expect(title.top, greaterThanOrEqualTo(0));
+    expect(title.bottom, lessThanOrEqualTo(start.top));
+    expect(restore.bottom, lessThanOrEqualTo(700));
+  });
+
   testWidgets('first frame skips the welcome for who already started',
       (tester) async {
     await tester.pumpWidget(await testScope(const App(), repository: repo));

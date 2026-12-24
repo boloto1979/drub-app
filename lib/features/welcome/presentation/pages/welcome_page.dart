@@ -29,20 +29,10 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
         body: BusyOverlay(
           busy: _busy,
           child: SafeArea(
-            child: CustomScrollView(
-              slivers: [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const MantraBand(),
-                      const Spacer(),
-                      const _Message(),
-                      _Actions(onStart: _start, onRestore: _restore),
-                    ],
-                  ),
-                ),
+            child: Column(
+              children: [
+                const Expanded(child: _Opening()),
+                _Actions(onStart: _start, onRestore: _restore),
               ],
             ),
           ),
@@ -66,6 +56,25 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
     setState(() => _busy = false);
     if (restored) await _start();
   }
+}
+
+class _Opening extends StatelessWidget {
+  const _Opening();
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          reverse: true,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: const Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [MantraBand(), _Message()],
+            ),
+          ),
+        ),
+      );
 }
 
 class _Message extends StatelessWidget {
