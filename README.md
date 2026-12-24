@@ -1,98 +1,95 @@
-# Drub — Tibetan Buddhist Practice Tracker
+<div align="center">
 
-**སྒྲུབ།** (*drub*) is a mobile app for tracking the accumulation of Tibetan Buddhist practices — mantras, prostrations, mandala offerings, and other ngöndro or long-term commitments.
+<img src="docs/images/icon.svg" alt="Drub icon, three mala beads with the middle one in gold" width="128" />
 
-## Overview
+# Drub
 
-Practitioners in the Tibetan Buddhist tradition often commit to accumulating large numbers of recitations or practices over months or years. Drub provides a focused, contemplative interface for recording and visualizing that progress — without distractions.
+**Every mala counts. Drub keeps the total.**
+
+A quiet companion for Tibetan Buddhist practice. It counts mantras,
+prostrations, mandala offerings and any other accumulation, for as long as the
+commitment lasts.
+
+[![Flutter](https://img.shields.io/badge/Flutter-3.44-7B2230?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.12-7B2230?style=flat-square&logo=dart&logoColor=white)](https://dart.dev)
+[![Riverpod](https://img.shields.io/badge/Riverpod-2-B8862F?style=flat-square)](https://riverpod.dev)
+[![Isar](https://img.shields.io/badge/Isar-3-B8862F?style=flat-square)](https://isar.dev)
+
+[Features](#features) · [Install](#install) · [Privacy](#privacy) · [Architecture](#architecture) · [Development](#development)
+
+<br />
+
+<img src="docs/images/screenshots.webp" alt="Drub's welcome screen, practice list and counting screen" width="760" />
+
+</div>
+
+## Why
+
+སྒྲུབ། (*drub*) means to practice, to accomplish. A commitment of a hundred
+thousand repetitions takes months or years, and the number should not take up
+room in the mind. Drub holds the count, so you can go back to the practice.
 
 ## Features
 
-- **Practice tracking** — create practices with a target count, daily goal, and mala size
-- **Mala-based accumulation** — tap to add one mala at a time; edit manually when needed
-- **Progress visualization** — progress bar, total accumulated, and remaining count per practice
-- **Daily calendar** — visual overview of practice days across the month
-- **Rotating lama quotes** — verified teachings from Dudjom Rinpoche, Dilgo Khyentse Rinpoche, Patrul Rinpoche, and Nyoshul Khen Rinpoche (sourced from [Lotsawa House](https://lotsawahouse.org))
-- **Four languages** — English, Portuguese, Spanish and French; follows the phone language and can be changed in Settings
-- **Offline-first** — all data stored locally on device
-- **Backup** — export and import a file, or connect a Google account for an automatic daily backup
+- 📿 **One tap, one mala.** The whole lower half of the screen is the button, so you can count without looking.
+- 🎯 **A target and a pace.** Pick a daily goal and see when you finish, or pick the date and see how much to do each day.
+- 🪷 **Made for ngöndro.** Group your practices, put them in order and give each one its own image and mala size.
+- 📈 **Where you are.** Total done, what remains and the last day you practiced.
+- 📦 **Backup you control.** Export everything to a file and restore it on another phone.
+- 💬 **Four languages.** English, Portuguese, Spanish and French, following your phone.
 
-## Design
+## Install
 
-Inspired by the aesthetic of contemplative Tibetan Buddhist institutions — deep maroon, gold, and cream tones; Cormorant Garamond serif typography for titles; Raleway for labels and actions. Designed for daily use.
+> [!NOTE]
+> Drub is not in the app stores yet, so it is installed from source.
 
-## Tech Stack
+You need [Flutter](https://docs.flutter.dev/get-started/install) 3.44+ and a
+connected phone.
 
-| Layer | Technology |
-|---|---|
-| Framework | Flutter |
-| State management | Riverpod (with code generation) |
-| Database | Isar (local NoSQL) |
-| Navigation | GoRouter |
-| Fonts | Cormorant Garamond, Raleway (Google Fonts) |
-
-## Getting Started
-
-```bash
+```sh
+git clone https://github.com/boloto1979/drub-app.git
+cd drub-app
 flutter pub get
 dart run build_runner build
 flutter run
 ```
 
-Requires Flutter 3.x and Dart 3.x.
+## Privacy
 
-## Texts and languages
+No account, ads or telemetry. Your practices stay in a database on your phone,
+and the app works without internet.
 
-Texts live in `lib/core/l10n/arb`, one file per language, with `app_en.arb` as the template. After changing them:
+## Architecture
 
-```bash
-flutter gen-l10n
-```
+Each feature keeps its own data, state and screens. The screens watch the
+database, so saving a mala updates everything that shows it.
 
-## Google Drive backup
+| Path | What is inside |
+|---|---|
+| `lib/features/practice` | Practices, groups, counting and history |
+| `lib/features/backup` | Export, import and the backup format |
+| `lib/features/welcome` | First screen |
+| `lib/features/settings` | Language, groups and backup options |
+| `lib/core` | Theme, routes and texts |
+| `lib/shared` | Database, preferences and common widgets |
 
-The option stays hidden until the client IDs below are filled in. The app only asks for the `drive.appdata` scope, which gives access to its own hidden folder and to no other file.
+## Development
 
-1. In the [Google Cloud console](https://console.cloud.google.com), create a project and enable the **Google Drive API**.
-2. Configure the OAuth consent screen and add the `drive.appdata` scope.
-3. Create an OAuth client of type **Android** with the package `com.drub.drub` and the SHA-1 of each signing key: debug, release and, when published, the one from Play App Signing.
-4. Create an OAuth client of type **Web application** and copy its ID to `serverClientId` in `lib/features/backup/data/google/google_backup_config.dart`.
-5. For iOS, create an OAuth client of type **iOS**, copy its ID to `iosClientId` in the same file and add the reversed ID as a URL scheme in `ios/Runner/Info.plist`.
+| Command | What it does |
+|---|---|
+| `flutter run` | Builds and opens the app |
+| `flutter test` | All tests |
+| `flutter analyze` | Static checks |
+| `flutter gen-l10n` | Updates the texts after a change |
+| `dart run build_runner build` | Updates the generated code after changing a model or provider |
 
-To read the SHA-1 of a key:
+**Adding a language:** create an `app_xx.arb` in `lib/core/l10n/arb` and add its
+code to `CFBundleLocalizations` in `ios/Runner/Info.plist`. A test checks that
+every language has every text.
 
-```bash
-keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android
-```
+## Credits
 
-## Release signing
+[Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant) ·
+[Poppins](https://github.com/itfoundry/Poppins)
 
-Create a key once and keep a copy of it somewhere safe. Losing it can stop you from updating the published app.
-
-```bash
-keytool -genkeypair -v -keystore ~/drub-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias drub
-```
-
-Then create `android/key.properties` (ignored by git):
-
-```properties
-storeFile=/absolute/path/to/drub-release.jks
-storePassword=...
-keyAlias=drub
-keyPassword=...
-```
-
-Without this file, release builds fall back to the debug key and cannot be published.
-
-## Lama Quotes Sources
-
-All quotes are verified translations from [Lotsawa House](https://lotsawahouse.org):
-
-- Dudjom Rinpoche — *Calling the Guru from Afar*
-- Dilgo Khyentse Rinpoche — *Heart Advice in Four Lines*, *Advice to Three-Year Retreatants*, *Advice to Jamyang Gyaltsen*
-- Patrul Rinpoche — *Preliminary Points*
-- Nyoshul Khen Rinpoche — *Natural Great Peace*, *Mindfulness: The Mirror of the Mind*
-
-## License
-
-MIT
+<sub>MIT license.</sub>
