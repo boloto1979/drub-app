@@ -108,6 +108,8 @@ class S {
       : 'Practices not yet in the app will be added. Existing practices will not be changed.';
   String get importBtn => _isPt ? 'IMPORTAR' : 'IMPORT';
   String get importSuccess => _isPt ? 'Dados importados com sucesso.' : 'Data imported successfully.';
+  String get exportSaved => _isPt ? 'Backup salvo.' : 'Backup saved.';
+  String get exportError => _isPt ? 'Erro ao exportar os dados.' : 'Failed to export the data.';
   String get importError => _isPt ? 'Erro ao importar o arquivo.' : 'Failed to import the file.';
   String get importVersionError => _isPt ? 'Versão do arquivo não suportada.' : 'Unsupported backup version.';
 }

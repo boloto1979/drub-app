@@ -93,11 +93,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     setState(() => _busy = true);
     try {
       final backup = await ref.read(backupServiceProvider.future);
-      await backup.exportBackup();
-    } catch (_) {
-      if (mounted) {
-        _showSnack(S.of(context).importError);
+      final result = await backup.exportBackup();
+      if (mounted && result == ExportResult.saved) {
+        _showSnack(S.of(context).exportSaved);
       }
+    } catch (_) {
+      if (mounted) _showSnack(S.of(context).exportError);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -192,7 +193,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   }
 
   void _showSnack(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
+    final messenger = ScaffoldMessenger.of(context)..clearSnackBars();
+    messenger.showSnackBar(
       SnackBar(
         content: Text(
           message,
