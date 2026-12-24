@@ -1,5 +1,6 @@
 import 'package:drub/core/l10n/app_strings.dart';
 import 'package:drub/features/backup/data/file_backup_service.dart';
+import 'package:drub/features/backup/providers/google_backup_provider.dart';
 import 'package:drub/features/practice/data/models/practice_goal.dart';
 import 'package:drub/features/practice/data/models/practice_group.dart';
 import 'package:drub/features/practice/data/repositories/practice_repository.dart';
@@ -57,6 +58,7 @@ Future<Widget> testScope(
   List<PracticeGroup> groups = const [],
   bool onboarded = true,
   String? language = 'pt',
+  bool googleAvailable = false,
   List<Override> overrides = const [],
 }) async {
   SharedPreferences.setMockInitialValues({
@@ -71,6 +73,7 @@ Future<Widget> testScope(
       practiceGoalsProvider
           .overrideWith((ref) => Stream.value([testGoal('Tara')])),
       practiceGroupsProvider.overrideWith((ref) => Stream.value(groups)),
+      googleBackupAvailableProvider.overrideWithValue(googleAvailable),
       ...overrides,
     ],
     child: child,

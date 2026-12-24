@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:async/async.dart';
 import 'package:isar/isar.dart';
 
 import '../../practice/data/models/practice_entry.dart';
@@ -14,7 +15,18 @@ class BackupRepository {
 
   final Isar _isar;
 
-  Future<Json> build() async {
+  Stream<void> watchChanges() => StreamGroup.merge([
+        _isar.practiceGoals.watchLazy(),
+        _isar.practiceEntrys.watchLazy(),
+        _isar.practiceGroups.watchLazy(),
+      ]);
+
+  Future<Set<String>> practiceNames() async {
+    final goals = await _isar.practiceGoals.where().findAll();
+    return goals.map((goal) => goal.practiceName).toSet();
+  }
+
+  Future<Json> build({bool includeImages = true}) async {
     final groups = await _isar.practiceGroups.where().findAll();
     final goals = await _isar.practiceGoals.where().findAll();
     final entries = await _isar.practiceEntrys.where().findAll();
@@ -27,7 +39,9 @@ class BackupRepository {
         for (final goal in goals)
           BackupCodec.goalToJson(
             goal,
-            image: await BackupImages.encode(goal.imagePath),
+            image: includeImages
+                ? await BackupImages.encode(goal.imagePath)
+                : null,
           ),
       ],
       'entries': entries.map(BackupCodec.entryToJson).toList(),
@@ -68,8 +82,7 @@ class BackupRepository {
   }
 
   Future<List<Json>> _goalsNotInApp(List<Json> goals) async {
-    final existing = await _isar.practiceGoals.where().findAll();
-    final names = existing.map((goal) => goal.practiceName).toSet();
+    final names = await practiceNames();
     return goals
         .where((json) => !names.contains(json['practiceName']))
         .toList();

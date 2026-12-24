@@ -75,5 +75,79 @@
         "type": "String"
       }
     }
-  }
+  },
+  "continueWithGoogle": "Continue with Google",
+  "whereIsBackup": "Where is your backup?",
+  "whereIsBackupHint": "Use the same account as before, or choose the file you exported.",
+  "googleTitle": "Change phones without losing count",
+  "googleMessage": "Your accumulations are kept in your Google Drive. Drub only sees its own backup, no other files.",
+  "lastBackup": "Last backup",
+  "lastBackupWas": "Last backup: {when}",
+  "@lastBackupWas": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "noBackupYet": "No backup yet",
+  "todayAt": "today, {time}",
+  "@todayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "yesterdayAt": "yesterday, {time}",
+  "@yesterdayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "savedInDriveOf": "In the Google Drive of {email}",
+  "@savedInDriveOf": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "backUpNow": "Back up now",
+  "automaticBackup": "Automatic backup",
+  "automaticBackupHint": "Once a day, when there is practice",
+  "restoreFromGoogle": "Restore from Google",
+  "disconnectAccount": "Disconnect account",
+  "disconnectTitle": "Disconnect from Google?",
+  "disconnectMessage": "Automatic backup stops. Your practices stay on this phone, and the last backup stays in your Google Drive.",
+  "disconnect": "Disconnect",
+  "stayConnected": "Stay connected",
+  "backupFound": "We found your backup",
+  "repetitionsSaved": "repetitions, saved {when}",
+  "@repetitionsSaved": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "restorePractices": "{count, plural, =1{Restore 1 practice} other{Restore {count} practices}}",
+  "@restorePractices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noBackupInAccount": "No backup found in this account.",
+  "nothingToRestore": "Everything in the backup is already on this phone.",
+  "noInternet": "You are offline. Try again when the connection is back.",
+  "backupOffline": "You are offline. The backup runs by itself when the connection is back.",
+  "backupSignInAgain": "Google asked you to sign in again. Your practices are still on this phone.",
+  "backupDriveFull": "Your Google Drive is full. Free up some space and try again.",
+  "backupFailed": "The backup did not work. Try again in a moment.",
+  "notConnected": "Not connected",
+  "signInAgain": "Sign in again"
 }

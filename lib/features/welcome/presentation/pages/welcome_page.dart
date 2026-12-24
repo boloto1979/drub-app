@@ -8,6 +8,9 @@ import '../../../../shared/providers/onboarding_provider.dart';
 import '../../../../shared/widgets/app_buttons.dart';
 import '../../../../shared/widgets/busy_overlay.dart';
 import '../../../backup/presentation/file_backup_actions.dart';
+import '../../../backup/presentation/google_backup_actions.dart';
+import '../../../backup/presentation/widgets/backup_sheets.dart';
+import '../../../backup/providers/google_backup_provider.dart';
 import '../widgets/mantra_band.dart';
 
 class WelcomePage extends ConsumerStatefulWidget {
@@ -51,8 +54,14 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
 
   Future<void> _restore() async {
     if (_busy) return;
+    final source = ref.read(googleBackupAvailableProvider)
+        ? await askBackupSource(context)
+        : BackupSource.file;
+    if (source == null || !mounted) return;
     setState(() => _busy = true);
-    final restored = await importFromFile(context, ref);
+    final restored = source == BackupSource.google
+        ? await connectAndRestore(context, ref, reportNothingFound: true)
+        : await importFromFile(context, ref);
     if (!mounted) return;
     setState(() => _busy = false);
     if (restored) await _start();

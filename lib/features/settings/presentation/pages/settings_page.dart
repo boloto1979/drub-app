@@ -9,6 +9,7 @@ import '../../../../shared/widgets/option_row.dart';
 import '../../../../shared/widgets/page_bar.dart';
 import '../../../backup/presentation/pages/backup_page.dart';
 import '../../../practice/presentation/pages/manage_groups_page.dart';
+import '../widgets/backup_row.dart';
 import '../widgets/contribute_card.dart';
 import '../widgets/language_sheet.dart';
 
@@ -42,11 +43,7 @@ class SettingsPage extends ConsumerWidget {
             onTap: () => _open(context, const ManageGroupsPage()),
           ),
           SectionLabel(s.backup),
-          OptionRow(
-            icon: Icons.backup_outlined,
-            title: s.exportAndImport,
-            onTap: () => _open(context, const BackupPage()),
-          ),
+          BackupRow(onTap: () => _open(context, const BackupPage())),
         ],
       ),
     );
