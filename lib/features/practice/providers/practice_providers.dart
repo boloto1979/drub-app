@@ -32,3 +32,9 @@ Stream<List<PracticeGroup>> practiceGroups(Ref ref) async* {
   final repo = await ref.watch(groupRepositoryProvider.future);
   yield* repo.watchAll();
 }
+
+@riverpod
+Stream<int?> lastDayCount(Ref ref, int goalId) async* {
+  final repo = await ref.watch(practiceRepositoryProvider.future);
+  yield* repo.watchLastDayCount(goalId);
+}

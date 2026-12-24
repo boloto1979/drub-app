@@ -56,6 +56,7 @@ class S {
   String get confirm => _isPt ? 'EXCLUIR' : 'DELETE';
 
   String get lastPractice => _isPt ? 'ÚLTIMA PRÁTICA' : 'LAST PRACTICE';
+  String get lastAccumulation => _isPt ? 'ÚLTIMA ACUMULAÇÃO' : 'LAST ACCUMULATION';
   String get daily => _isPt ? 'META DIÁRIA' : 'DAILY GOAL';
   String get estCompletion => _isPt ? 'PREVISÃO DE TÉRMINO' : 'EST. COMPLETION';
   String get accumulated => _isPt ? 'FEITO' : 'DONE';

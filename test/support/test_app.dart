@@ -14,6 +14,7 @@ import 'test_isar.dart';
 class FakePracticeRepository extends Fake implements PracticeRepository {
   PracticeGoal? saved;
   int? deletedId;
+  int? lastDayCount;
 
   @override
   Future<void> addGoal(PracticeGoal goal) async => saved = goal;
@@ -23,6 +24,9 @@ class FakePracticeRepository extends Fake implements PracticeRepository {
 
   @override
   Stream<PracticeGoal?> watchGoal(int id) => const Stream.empty();
+
+  @override
+  Stream<int?> watchLastDayCount(int goalId) => Stream.value(lastDayCount);
 }
 
 Future<Widget> testScope(

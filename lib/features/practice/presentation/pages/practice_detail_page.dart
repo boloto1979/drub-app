@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
@@ -8,6 +9,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../data/models/practice_goal.dart';
 import '../../data/repositories/practice_repository.dart';
+import '../../providers/practice_providers.dart';
 import 'accumulate_page.dart';
 import 'edit_practice_page.dart';
 
@@ -185,6 +187,7 @@ class PracticeDetailPage extends StatelessWidget {
                     label: s.lastPractice,
                     value: fmt.format(goal.lastAccumulatedAt!),
                   ),
+                _LastAccumulationRow(goalId: goal.id),
                 if (goal.dailyGoal != null && goal.dailyGoal! > 0) ...[
                   _StatRow(
                     label: s.daily,
@@ -225,6 +228,22 @@ class PracticeDetailPage extends StatelessWidget {
         fullscreenDialog: true,
         builder: (_) => AccumulatePage(goal: liveGoal, repository: repository),
       ),
+    );
+  }
+}
+
+class _LastAccumulationRow extends ConsumerWidget {
+  final int goalId;
+
+  const _LastAccumulationRow({required this.goalId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(lastDayCountProvider(goalId)).valueOrNull;
+    if (count == null) return const SizedBox.shrink();
+    return _StatRow(
+      label: S.of(context).lastAccumulation,
+      value: NumberFormat.decimalPattern().format(count),
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart' show DateUtils;
 import 'package:isar/isar.dart';
 
 import '../models/practice_goal.dart';
@@ -52,6 +53,22 @@ class PracticeRepository {
         .dateBetween(startOfDay, endOfDay)
         .findAll();
     return entries.fold<int>(0, (sum, e) => sum + e.count);
+  }
+
+  Stream<int?> watchLastDayCount(int goalId) => _isar.practiceEntrys
+      .filter()
+      .goalIdEqualTo(goalId)
+      .sortByDateDesc()
+      .watch(fireImmediately: true)
+      .map(_lastDayCount);
+
+  static int? _lastDayCount(List<PracticeEntry> newestFirst) {
+    final countsByDay = <DateTime, int>{};
+    for (final entry in newestFirst) {
+      final day = DateUtils.dateOnly(entry.date);
+      countsByDay[day] = (countsByDay[day] ?? 0) + entry.count;
+    }
+    return countsByDay.values.where((count) => count > 0).firstOrNull;
   }
 
   Future<void> addAccumulation(PracticeGoal goal, int count) async {

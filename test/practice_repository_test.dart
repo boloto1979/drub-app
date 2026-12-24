@@ -1,4 +1,5 @@
 import 'package:drub/features/practice/data/models/practice_entry.dart';
+import 'package:drub/features/practice/data/models/practice_goal.dart';
 import 'package:drub/features/practice/data/repositories/practice_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar/isar.dart';
@@ -46,6 +47,50 @@ void main() {
 
     expect((await entries()).map((e) => e.count), [111]);
     expect((await repo.getAll()).map((g) => g.id), [other.id]);
+  });
+
+  group('watchLastDayCount', () {
+    late PracticeGoal goal;
+
+    setUp(() async {
+      goal = testGoal('Tara');
+      await repo.addGoal(goal);
+    });
+
+    Future<void> addEntry(int count, DateTime date) =>
+        isar.writeTxn(() => isar.practiceEntrys.put(PracticeEntry()
+          ..goalId = goal.id
+          ..practiceName = goal.practiceName
+          ..count = count
+          ..date = date));
+
+    Future<int?> lastDayCount() => repo.watchLastDayCount(goal.id).first;
+
+    test('is empty without history', () async {
+      expect(await lastDayCount(), isNull);
+    });
+
+    test('adds up everything done on the last day', () async {
+      await addEntry(1000, DateTime(2026, 2, 1, 8));
+      await addEntry(108, DateTime(2026, 2, 3, 7));
+      await addEntry(108, DateTime(2026, 2, 3, 21));
+      await addEntry(-16, DateTime(2026, 2, 3, 22));
+      expect(await lastDayCount(), 200);
+    });
+
+    test('skips a day that only has corrections', () async {
+      await addEntry(108, DateTime(2026, 2, 1));
+      await addEntry(-8, DateTime(2026, 2, 2));
+      expect(await lastDayCount(), 108);
+    });
+
+    test('updates after a new accumulation', () async {
+      final counts = repo.watchLastDayCount(goal.id);
+      final expectation = expectLater(counts, emitsInOrder([null, 108]));
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await repo.addAccumulation(goal, 108);
+      await expectation;
+    });
   });
 
   group('linkLegacyEntries', () {

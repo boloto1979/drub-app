@@ -55,4 +55,33 @@ void main() {
       await loadFonts(tester);
     }
   });
+
+  testWidgets('detail shows the last accumulation', (tester) async {
+    useTallScreen(tester);
+    repo.lastDayCount = 324;
+    await tester.pumpWidget(await testScope(
+      MaterialApp(
+        home: PracticeDetailPage(goal: testGoal('Tara'), repository: repo),
+      ),
+      repository: repo,
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('LAST ACCUMULATION'), findsOneWidget);
+    expect(find.text('324'), findsOneWidget);
+    await loadFonts(tester);
+  });
+
+  testWidgets('detail hides the last accumulation without history',
+      (tester) async {
+    useTallScreen(tester);
+    await tester.pumpWidget(await testScope(
+      MaterialApp(
+        home: PracticeDetailPage(goal: testGoal('Tara'), repository: repo),
+      ),
+      repository: repo,
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('LAST ACCUMULATION'), findsNothing);
+    await loadFonts(tester);
+  });
 }
