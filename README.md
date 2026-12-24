@@ -40,6 +40,25 @@ flutter run
 
 Requires Flutter 3.x and Dart 3.x.
 
+## Release signing
+
+Create a key once and keep a copy of it somewhere safe. Losing it can stop you from updating the published app.
+
+```bash
+keytool -genkeypair -v -keystore ~/drub-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias drub
+```
+
+Then create `android/key.properties` (ignored by git):
+
+```properties
+storeFile=/absolute/path/to/drub-release.jks
+storePassword=...
+keyAlias=drub
+keyPassword=...
+```
+
+Without this file, release builds fall back to the debug key and cannot be published.
+
 ## Lama Quotes Sources
 
 All quotes are verified translations from [Lotsawa House](https://lotsawahouse.org):
