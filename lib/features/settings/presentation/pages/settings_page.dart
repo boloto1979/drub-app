@@ -5,10 +5,10 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../shared/providers/isar_provider.dart';
 import '../../../../shared/providers/locale_provider.dart';
 import '../../../practice/presentation/pages/manage_groups_page.dart';
-import '../../data/backup_service.dart';
+import '../../data/backup/backup_service.dart';
+import '../../providers/backup_providers.dart';
 
 const _stripeUrl = 'https://buy.stripe.com/PLACEHOLDER';
 
@@ -92,8 +92,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   Future<void> _export() async {
     setState(() => _busy = true);
     try {
-      final isar = await ref.read(isarProvider.future);
-      await BackupService(isar).exportBackup();
+      final backup = await ref.read(backupServiceProvider.future);
+      await backup.exportBackup();
     } catch (_) {
       if (mounted) {
         _showSnack(S.of(context).importError);
@@ -163,8 +163,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
     setState(() => _busy = true);
     try {
-      final isar = await ref.read(isarProvider.future);
-      final result = await BackupService(isar).importBackup();
+      final backup = await ref.read(backupServiceProvider.future);
+      final result = await backup.importBackup();
 
       if (!mounted) return;
       switch (result) {
