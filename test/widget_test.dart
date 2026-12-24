@@ -1,11 +1,12 @@
 import 'package:drub/app.dart';
+import 'package:drub/features/backup/presentation/pages/backup_page.dart';
 import 'package:drub/features/practice/presentation/pages/accumulate_page.dart';
 import 'package:drub/features/practice/presentation/pages/add_practice_page.dart';
 import 'package:drub/features/practice/presentation/pages/edit_practice_page.dart';
 import 'package:drub/features/practice/presentation/pages/practice_detail_page.dart';
 import 'package:drub/features/practice/presentation/pages/practice_page.dart';
-import 'package:drub/features/settings/presentation/pages/language_selection_page.dart';
 import 'package:drub/features/settings/presentation/pages/settings_page.dart';
+import 'package:drub/features/welcome/presentation/pages/welcome_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -21,22 +22,6 @@ void main() {
     repo = FakePracticeRepository();
   });
 
-  testWidgets('first frame skips the language page once chosen', (tester) async {
-    await tester.pumpWidget(await testScope(const App(), repository: repo));
-    expect(find.byType(LanguageSelectionPage), findsNothing);
-    expect(find.byType(PracticePage), findsOneWidget);
-    await loadFonts(tester);
-  });
-
-  testWidgets('first launch asks for the language', (tester) async {
-    await tester.pumpWidget(
-      await testScope(const App(), repository: repo, onboarded: false),
-    );
-    await tester.pump();
-    expect(find.byType(LanguageSelectionPage), findsOneWidget);
-    await loadFonts(tester);
-  });
-
   testWidgets('every page finds its fonts in the bundle', (tester) async {
     useTallScreen(tester);
     final goal = testGoal('Tara');
@@ -46,7 +31,8 @@ void main() {
       EditPracticePage(goal: goal, repository: repo),
       PracticeDetailPage(goal: goal, repository: repo),
       const SettingsPage(),
-      const LanguageSelectionPage(),
+      const BackupPage(),
+      const WelcomePage(),
     ]) {
       await tester.pumpWidget(await testScope(
         testPage(page),

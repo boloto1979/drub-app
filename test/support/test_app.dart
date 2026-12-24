@@ -1,4 +1,5 @@
 import 'package:drub/core/l10n/app_strings.dart';
+import 'package:drub/features/backup/data/file_backup_service.dart';
 import 'package:drub/features/practice/data/models/practice_goal.dart';
 import 'package:drub/features/practice/data/models/practice_group.dart';
 import 'package:drub/features/practice/data/repositories/practice_repository.dart';
@@ -37,15 +38,31 @@ class FakePracticeRepository extends Fake implements PracticeRepository {
   Stream<int?> watchLastDayCount(int goalId) => Stream.value(lastDayCount);
 }
 
+class FakeFileBackupService extends Fake implements FileBackupService {
+  FakeFileBackupService(this.result);
+
+  final ImportResult result;
+  int imports = 0;
+
+  @override
+  Future<ImportResult> importBackup() async {
+    imports++;
+    return result;
+  }
+}
+
 Future<Widget> testScope(
   Widget child, {
   required PracticeRepository repository,
   List<PracticeGroup> groups = const [],
   bool onboarded = true,
+  String? language = 'pt',
+  List<Override> overrides = const [],
 }) async {
-  SharedPreferences.setMockInitialValues(
-    {'onboarding_done': onboarded, 'locale': 'pt'},
-  );
+  SharedPreferences.setMockInitialValues({
+    'onboarding_done': onboarded,
+    if (language != null) 'locale': language,
+  });
   final prefs = await SharedPreferences.getInstance();
   return ProviderScope(
     overrides: [
@@ -54,6 +71,7 @@ Future<Widget> testScope(
       practiceGoalsProvider
           .overrideWith((ref) => Stream.value([testGoal('Tara')])),
       practiceGroupsProvider.overrideWith((ref) => Stream.value(groups)),
+      ...overrides,
     ],
     child: child,
   );
@@ -70,6 +88,18 @@ Widget testPage(Widget page, {String language = 'en'}) => MaterialApp(
 void useTallScreen(WidgetTester tester) {
   tester.view.physicalSize = const Size(1200, 4000);
   addTearDown(tester.view.resetPhysicalSize);
+}
+
+void usePhoneScreen(WidgetTester tester, {Size size = const Size(360, 700)}) {
+  tester.view
+    ..physicalSize = size
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
+void usePhoneLanguage(WidgetTester tester, List<Locale> locales) {
+  tester.platformDispatcher.localesTestValue = locales;
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 }
 
 Future<void> loadFonts(WidgetTester tester) => tester.runAsync(

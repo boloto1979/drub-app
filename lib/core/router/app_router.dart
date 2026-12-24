@@ -6,8 +6,8 @@ import '../../features/practice/presentation/pages/practice_page.dart';
 import '../../features/library/presentation/pages/library_page.dart';
 import '../../features/calendar/presentation/pages/calendar_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
-import '../../features/settings/presentation/pages/language_selection_page.dart';
-import '../../shared/providers/locale_provider.dart';
+import '../../features/welcome/presentation/pages/welcome_page.dart';
+import '../../shared/providers/onboarding_provider.dart';
 import '../../shared/widgets/shell_scaffold.dart';
 
 part 'app_router.g.dart';
@@ -19,16 +19,15 @@ GoRouter appRouter(Ref ref) {
   return GoRouter(
     initialLocation: AppRoutes.practice,
     redirect: (context, state) {
-      if (!onboardingDone && state.uri.path != AppRoutes.language) {
-        return AppRoutes.language;
-      }
-      return null;
+      final atWelcome = state.uri.path == AppRoutes.welcome;
+      if (!onboardingDone) return atWelcome ? null : AppRoutes.welcome;
+      return atWelcome ? AppRoutes.practice : null;
     },
     routes: [
       GoRoute(
-        path: AppRoutes.language,
-        name: 'language',
-        builder: (context, state) => const LanguageSelectionPage(),
+        path: AppRoutes.welcome,
+        name: 'welcome',
+        builder: (context, state) => const WelcomePage(),
       ),
       ShellRoute(
         builder: (context, state, child) => ShellScaffold(child: child),
@@ -60,7 +59,7 @@ GoRouter appRouter(Ref ref) {
 }
 
 abstract class AppRoutes {
-  static const language = '/language';
+  static const welcome = '/welcome';
   static const practice = '/';
   static const library = '/library';
   static const calendar = '/calendar';

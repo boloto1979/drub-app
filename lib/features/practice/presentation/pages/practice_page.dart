@@ -366,15 +366,17 @@ class _HeaderTitle extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 14),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Text(
-            S.of(context).accumulations,
-            style: GoogleFonts.poppins(
-              color: Colors.white.withValues(alpha: 0.35),
-              fontSize: 9,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 3,
+        Flexible(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(
+              S.of(context).accumulations,
+              style: GoogleFonts.poppins(
+                color: Colors.white.withValues(alpha: 0.35),
+                fontSize: 9,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 3,
+              ),
             ),
           ),
         ),

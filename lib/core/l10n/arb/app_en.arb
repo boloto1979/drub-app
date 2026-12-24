@@ -1,10 +1,7 @@
 {
   "@@locale": "en",
   "navSettings": "Settings",
-  "chooseLanguage": "CHOOSE LANGUAGE",
-  "continueBtn": "CONTINUE",
-  "practiceAccumulation": "PRACTICE ACCUMULATION",
-  "language": "LANGUAGE",
+  "language": "Language",
   "accumulations": "ACCUMULATIONS",
   "noPractices": "No practices yet.",
   "addPractice": "ADD PRACTICE",
@@ -43,7 +40,6 @@
   "addMala": "ADD MALA",
   "dharmaQuote": "\"Commit not a single unwholesome deed; cultivate a wealth of virtue; tame this mind of ours — this is the teaching of the Buddha.\"",
   "contributeLabel": "Support the project",
-  "contributeSubtitle": "If this app helps your practice, consider contributing.",
   "groups": "Groups",
   "manageGroups": "Manage groups",
   "noGroup": "No group",
@@ -53,15 +49,31 @@
   "deleteGroupMessage": "Practices in this group will become ungrouped.",
   "noGroups": "No groups yet.",
   "group": "GROUP",
-  "dataBackup": "Data",
   "exportData": "Export accumulations",
   "importData": "Import accumulations",
   "importConfirmTitle": "Import data?",
   "importConfirmMessage": "Practices not yet in the app will be added. Existing practices will not be changed.",
-  "importBtn": "IMPORT",
   "importSuccess": "Data imported successfully.",
   "exportSaved": "Backup saved.",
   "exportError": "Failed to export the data.",
   "importError": "Failed to import the file.",
-  "importVersionError": "Unsupported backup version."
+  "importVersionError": "Unsupported backup version.",
+  "languageName": "English",
+  "sameAsPhone": "Same as phone",
+  "phoneLanguage": "Now: {language}",
+  "welcomeTitle": "Every mala counts.\nDrub keeps the total.",
+  "start": "Start",
+  "haveBackup": "I already have a backup",
+  "backup": "Backup",
+  "exportAndImport": "Export and import",
+  "inFile": "As a file",
+  "chooseFile": "Choose a file",
+  "notNow": "Not now",
+  "@phoneLanguage": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  }
 }
