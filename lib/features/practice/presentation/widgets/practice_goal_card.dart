@@ -68,8 +68,6 @@ class _PracticeGoalCardState extends State<PracticeGoalCard> {
   }
 }
 
-// ─── Image / Maroon header ────────────────────────────────────────────────────
-
 class _ImageHeader extends StatelessWidget {
   final PracticeGoal goal;
   const _ImageHeader({required this.goal});
@@ -84,7 +82,6 @@ class _ImageHeader extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          // Background
           if (hasImage)
             Image.file(File(goal.imagePath!), fit: BoxFit.cover)
           else
@@ -93,7 +90,6 @@ class _ImageHeader extends StatelessWidget {
               fit: BoxFit.cover,
             ),
 
-          // Gradient overlay — heavier at bottom so text reads clearly
           DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -107,7 +103,6 @@ class _ImageHeader extends StatelessWidget {
             ),
           ),
 
-          // Practice name — bottom left
           Positioned(
             bottom: 12,
             left: 14,
@@ -145,8 +140,6 @@ class _ImageHeader extends StatelessWidget {
     );
   }
 }
-
-// ─── Progress bar ─────────────────────────────────────────────────────────────
 
 class _ProgressSection extends StatelessWidget {
   final PracticeGoal goal;
@@ -209,8 +202,6 @@ class _ProgressSection extends StatelessWidget {
     );
   }
 }
-
-// ─── Today + remaining ────────────────────────────────────────────────────────
 
 class _MetaRow extends StatelessWidget {
   final PracticeGoal goal;

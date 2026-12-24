@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 abstract class AppColors {
-  // Dark
   static const background = Color(0xFF0F0B08);
   static const surface = Color(0xFF1C1510);
   static const surfaceVariant = Color(0xFF2A1F18);
@@ -16,7 +15,6 @@ abstract class AppColors {
   static const textMuted = Color(0xFF6B5540);
   static const divider = Color(0xFF2E2318);
 
-  // Light
   static const lightBackground = Color(0xFFF7F2EA);
   static const lightSurface = Color(0xFFEDE5D5);
   static const lightSurfaceVariant = Color(0xFFE0D4BE);

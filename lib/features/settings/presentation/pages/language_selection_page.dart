@@ -41,7 +41,6 @@ class _LanguageSelectionPageState
                 children: [
               const Spacer(flex: 3),
 
-              // ── Tibetan script ──────────────────────────────────────────
               Text(
                 'སྒྲུབ།',
                 textAlign: TextAlign.center,
@@ -53,7 +52,6 @@ class _LanguageSelectionPageState
               ),
               const SizedBox(height: 8),
 
-              // ── App name ────────────────────────────────────────────────
               Text(
                 'Drub',
                 textAlign: TextAlign.center,
@@ -66,7 +64,6 @@ class _LanguageSelectionPageState
               ),
               const SizedBox(height: 24),
 
-              // ── Divider ─────────────────────────────────────────────────
               Row(
                 children: [
                   Expanded(
@@ -95,7 +92,6 @@ class _LanguageSelectionPageState
               ),
               const SizedBox(height: 18),
 
-              // ── Subtitle ────────────────────────────────────────────────
               Text(
                 s.practiceAccumulation,
                 textAlign: TextAlign.center,
@@ -109,7 +105,6 @@ class _LanguageSelectionPageState
 
               const Spacer(flex: 3),
 
-              // ── Language label ──────────────────────────────────────────
               Text(
                 s.language.toUpperCase(),
                 textAlign: TextAlign.center,
@@ -122,7 +117,6 @@ class _LanguageSelectionPageState
               ),
               const SizedBox(height: 16),
 
-              // ── Language options ────────────────────────────────────────
               Row(
                 children: [
                   Expanded(
@@ -146,7 +140,6 @@ class _LanguageSelectionPageState
               ),
               const SizedBox(height: 20),
 
-              // ── Continue button ─────────────────────────────────────────
               FilledButton(
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.maroon,

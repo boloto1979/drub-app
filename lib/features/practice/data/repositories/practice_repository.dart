@@ -25,9 +25,6 @@ class PracticeRepository {
         await _isar.practiceGoals.delete(id);
       });
 
-  /// Links entries recorded before [PracticeEntry.goalId] existed to their
-  /// practice. Entries older than the practice belong to a deleted one that had
-  /// the same name, and ambiguous names are left alone.
   Future<void> linkLegacyEntries() async {
     final unlinked =
         await _isar.practiceEntrys.filter().goalIdIsNull().findAll();

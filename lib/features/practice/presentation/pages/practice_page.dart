@@ -128,8 +128,6 @@ class PracticePage extends ConsumerWidget {
   }
 }
 
-// ─── Group header ─────────────────────────────────────────────────────────────
-
 class _GroupHeader extends StatelessWidget {
   final String name;
   const _GroupHeader({required this.name});
@@ -156,8 +154,6 @@ class _GroupHeader extends StatelessWidget {
     );
   }
 }
-
-// ─── Speed Dial ───────────────────────────────────────────────────────────────
 
 class _SpeedDial extends StatefulWidget {
   final VoidCallback onSettings;
@@ -221,7 +217,6 @@ class _SpeedDialState extends State<_SpeedDial>
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        // Options — animate in above FAB
         FadeTransition(
           opacity: _fade,
           child: SlideTransition(
@@ -252,7 +247,6 @@ class _SpeedDialState extends State<_SpeedDial>
             ),
           ),
         ),
-        // Main trigger
         GestureDetector(
           onTap: _toggle,
           child: AnimatedContainer(
@@ -325,8 +319,6 @@ class _DialOption extends StatelessWidget {
     );
   }
 }
-
-// ─── Header ───────────────────────────────────────────────────────────────────
 
 class _PageHeader extends StatelessWidget {
   const _PageHeader();

@@ -8,7 +8,6 @@ import 'package:drub/features/practice/data/models/practice_group.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar/isar.dart';
 
-/// Opens an empty database that is deleted when the test ends.
 Future<Isar> openTestIsar() async {
   await Isar.initializeIsarCore(libraries: {Abi.current(): _libraryPath()});
   final dir = await Directory.systemTemp.createTemp('drub_test');
@@ -24,7 +23,6 @@ Future<Isar> openTestIsar() async {
   return isar;
 }
 
-/// Desktop library shipped with isar_flutter_libs, so tests need no download.
 String _libraryPath() {
   final config = jsonDecode(
     File('.dart_tool/package_config.json').readAsStringSync(),

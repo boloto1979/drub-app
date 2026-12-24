@@ -129,8 +129,6 @@ class ManageGroupsPage extends ConsumerWidget {
   }
 }
 
-// ─── Reorderable list ────────────────────────────────────────────────────────
-
 class _GroupList extends ConsumerWidget {
   final List<PracticeGroup> groups;
   const _GroupList({required this.groups});
@@ -155,8 +153,6 @@ class _GroupList extends ConsumerWidget {
     );
   }
 }
-
-// ─── Group tile ───────────────────────────────────────────────────────────────
 
 class _GroupTile extends ConsumerWidget {
   final PracticeGroup group;
