@@ -90,8 +90,11 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "drub-icon.png"
-  adaptive_icon_background: "#0F0B08"
-  adaptive_icon_foreground: "drub-icon.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#7B2230"
+  adaptive_icon_foreground: "drub-icon-foreground.png"
+  adaptive_icon_foreground_inset: 0
+  adaptive_icon_monochrome: "drub-icon-monochrome.png"
 
   # To add assets to your application, add an assets section, like this:
   # assets:
