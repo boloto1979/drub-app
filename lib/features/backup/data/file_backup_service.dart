@@ -5,7 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../../practice/data/practice_image_store.dart';
+import '../../practice/data/practice_image_store.dart';
 import 'backup_codec.dart';
 import 'backup_repository.dart';
 
@@ -13,8 +13,8 @@ enum ExportResult { shared, saved, cancelled }
 
 enum ImportResult { success, cancelled, error, versionMismatch }
 
-class BackupService {
-  BackupService(this._repository);
+class FileBackupService {
+  FileBackupService(this._repository);
 
   static const _fileName = 'drub_backup.json';
 

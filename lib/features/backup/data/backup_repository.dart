@@ -2,10 +2,10 @@ import 'dart:math';
 
 import 'package:isar/isar.dart';
 
-import '../../../practice/data/models/practice_entry.dart';
-import '../../../practice/data/models/practice_goal.dart';
-import '../../../practice/data/models/practice_group.dart';
-import '../../../practice/data/practice_image_store.dart';
+import '../../practice/data/models/practice_entry.dart';
+import '../../practice/data/models/practice_goal.dart';
+import '../../practice/data/models/practice_group.dart';
+import '../../practice/data/practice_image_store.dart';
 import 'backup_codec.dart';
 import 'backup_images.dart';
 

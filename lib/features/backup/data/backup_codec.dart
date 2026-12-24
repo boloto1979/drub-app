@@ -1,6 +1,6 @@
-import '../../../practice/data/models/practice_entry.dart';
-import '../../../practice/data/models/practice_goal.dart';
-import '../../../practice/data/models/practice_group.dart';
+import '../../practice/data/models/practice_entry.dart';
+import '../../practice/data/models/practice_goal.dart';
+import '../../practice/data/models/practice_group.dart';
 
 typedef Json = Map<String, dynamic>;
 

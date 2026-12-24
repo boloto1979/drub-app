@@ -7,8 +7,8 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/providers/locale_provider.dart';
 import '../../../practice/presentation/pages/manage_groups_page.dart';
-import '../../data/backup/backup_service.dart';
-import '../../providers/backup_providers.dart';
+import '../../../backup/data/file_backup_service.dart';
+import '../../../backup/providers/backup_providers.dart';
 
 const _stripeUrl = 'https://buy.stripe.com/PLACEHOLDER';
 
@@ -92,7 +92,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   Future<void> _export() async {
     setState(() => _busy = true);
     try {
-      final backup = await ref.read(backupServiceProvider.future);
+      final backup = await ref.read(fileBackupServiceProvider.future);
       final result = await backup.exportBackup();
       if (mounted && result == ExportResult.saved) {
         _showSnack(S.of(context).exportSaved);
@@ -164,7 +164,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
     setState(() => _busy = true);
     try {
-      final backup = await ref.read(backupServiceProvider.future);
+      final backup = await ref.read(fileBackupServiceProvider.future);
       final result = await backup.importBackup();
 
       if (!mounted) return;

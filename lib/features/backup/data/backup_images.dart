@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-import '../../../practice/data/practice_image_store.dart';
+import '../../practice/data/practice_image_store.dart';
 import 'backup_codec.dart';
 
 class BackupImages {

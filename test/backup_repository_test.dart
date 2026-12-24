@@ -7,8 +7,8 @@ import 'package:drub/features/practice/data/models/practice_group.dart';
 import 'package:drub/features/practice/data/practice_image_store.dart';
 import 'package:drub/features/practice/data/repositories/group_repository.dart';
 import 'package:drub/features/practice/data/repositories/practice_repository.dart';
-import 'package:drub/features/settings/data/backup/backup_codec.dart';
-import 'package:drub/features/settings/data/backup/backup_repository.dart';
+import 'package:drub/features/backup/data/backup_codec.dart';
+import 'package:drub/features/backup/data/backup_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar/isar.dart';
 
