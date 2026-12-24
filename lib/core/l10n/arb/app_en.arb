@@ -193,5 +193,31 @@
   },
   "counting": "Counting",
   "vibrateOnCount": "Vibrate when counting",
-  "vibrateOnCountHint": "On each mala and when the goal is met"
+  "vibrateOnCountHint": "On each mala and when the goal is met",
+  "about": "About",
+  "privacy": "Privacy",
+  "privacyHint": "What Drub keeps, and where",
+  "privacyTitle": "Your practices stay on your phone.",
+  "privacyIntro": "Drub has no sign-up, ads or tracking. The people who make the app cannot see your practices or your counts.",
+  "privacyStoredTitle": "What is kept",
+  "privacyStoredText": "Practices, groups, counts, dates and the images you choose. All of it stays on this phone.",
+  "privacyGoogleTitle": "Google backup",
+  "privacyGoogleText": "It only exists if you connect your account. Your accumulations go to an area of your Google Drive reserved for Drub, and the app has no access to your other files. Your email is saved on this phone to show which account is connected.",
+  "privacyPhoneTitle": "Your phone’s own backup",
+  "privacyPhoneText": "If Android or iCloud backup is on, the system may also keep a copy of the app’s data.",
+  "privacyFileTitle": "Exported file",
+  "privacyFileText": "It goes where you choose. Anyone who has the file can open it.",
+  "privacyDeleteTitle": "Deleting your data",
+  "privacyDeleteText": "Deleting a practice erases its history on this phone. Uninstalling erases what is in the app. The Google backup stays in your Drive until you delete it in Drive settings, Manage apps.",
+  "privacyContactTitle": "Contact",
+  "privacyContactText": "Questions or requests about your data:",
+  "updatedOn": "Updated on {date}",
+  "@updatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "emailCopied": "No email app found. The address was copied."
 }

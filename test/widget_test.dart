@@ -5,6 +5,7 @@ import 'package:drub/features/practice/presentation/pages/add_practice_page.dart
 import 'package:drub/features/practice/presentation/pages/edit_practice_page.dart';
 import 'package:drub/features/practice/presentation/pages/practice_detail_page.dart';
 import 'package:drub/features/practice/presentation/pages/practice_page.dart';
+import 'package:drub/features/privacy/presentation/pages/privacy_page.dart';
 import 'package:drub/features/settings/presentation/pages/settings_page.dart';
 import 'package:drub/features/welcome/presentation/pages/welcome_page.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +33,7 @@ void main() {
       PracticeDetailPage(goal: goal, repository: repo),
       const SettingsPage(),
       const BackupPage(),
+      const PrivacyPage(),
       AccumulatePage(goal: goal, repository: repo),
       const WelcomePage(),
     ]) {

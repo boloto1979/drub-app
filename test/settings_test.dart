@@ -1,9 +1,16 @@
+import 'dart:io';
+
+import 'package:drub/core/l10n/app_strings.dart';
 import 'package:drub/features/practice/data/count_vibration.dart';
 import 'package:drub/features/practice/providers/count_vibration_provider.dart';
+import 'package:drub/features/privacy/presentation/pages/privacy_page.dart';
+import 'package:drub/features/privacy/privacy_policy.dart';
 import 'package:drub/features/settings/presentation/pages/settings_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/test_app.dart';
@@ -20,6 +27,8 @@ class SilentVibration implements CountVibration {
 
 void main() {
   late SilentVibration vibration;
+
+  setUpAll(initializeDateFormatting);
 
   setUp(() {
     GoogleFonts.config.allowRuntimeFetching = false;
@@ -57,10 +66,72 @@ void main() {
     expect(vibration.malas, 1);
   });
 
-  testWidgets('settings fit in every language', (tester) async {
+  testWidgets('settings lead to the privacy page', (tester) async {
+    await open(tester, const SettingsPage(), 'pt');
+    await tester.ensureVisible(find.text('Privacidade'));
+    await tester.tap(find.text('Privacidade'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PrivacyPage), findsOneWidget);
+    expect(find.text('Atualizada em 24 de dez. de 2026'), findsOneWidget);
+  });
+
+  testWidgets('the address is copied when there is no email app',
+      (tester) async {
+    String? opened;
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/url_launcher'),
+      (call) async {
+        opened = (call.arguments as Map)['url'] as String;
+        return false;
+      },
+    );
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String;
+        }
+        return null;
+      },
+    );
+    await open(tester, const PrivacyPage(), 'pt');
+    final email = find.text(PrivacyPolicy.contactEmail);
+    await tester.ensureVisible(email);
+    await tester.tap(email);
+    await tester.pumpAndSettle();
+    expect(opened, 'mailto:${PrivacyPolicy.contactEmail}');
+    expect(copied, PrivacyPolicy.contactEmail);
+    expect(find.textContaining('foi copiado'), findsOneWidget);
+  });
+
+  test('the public privacy page has the same text as the app', () {
+    final page = File('PRIVACY.md').readAsStringSync();
+    for (final locale in S.supportedLocales) {
+      final s = lookupS(locale);
+      for (final text in [
+        s.privacyTitle,
+        s.privacyIntro,
+        s.privacyStoredText,
+        s.privacyGoogleText,
+        s.privacyPhoneText,
+        s.privacyFileText,
+        s.privacyDeleteText,
+        s.privacyContactText,
+        PrivacyPolicy.contactEmail,
+        s.updatedOn(s.date(PrivacyPolicy.updatedOn)),
+      ]) {
+        expect(page, contains(text), reason: '$locale');
+      }
+    }
+  });
+
+  testWidgets('settings and privacy fit in every language', (tester) async {
     for (final language in ['pt', 'en', 'es', 'fr']) {
-      await open(tester, const SettingsPage(), language);
-      expect(tester.takeException(), isNull, reason: language);
+      for (final page in [const SettingsPage(), const PrivacyPage()]) {
+        await open(tester, page, language);
+        expect(tester.takeException(), isNull, reason: '$language $page');
+      }
     }
   });
 }

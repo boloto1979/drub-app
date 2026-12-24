@@ -9,6 +9,7 @@ import '../../../../shared/widgets/page_bar.dart';
 import '../../../backup/presentation/pages/backup_page.dart';
 import '../../../practice/presentation/pages/manage_groups_page.dart';
 import '../../../practice/providers/count_vibration_provider.dart';
+import '../../../privacy/presentation/pages/privacy_page.dart';
 import '../widgets/backup_row.dart';
 import '../widgets/language_sheet.dart';
 
@@ -48,6 +49,13 @@ class SettingsPage extends ConsumerWidget {
           ),
           SectionLabel(s.backup),
           BackupRow(onTap: () => _open(context, const BackupPage())),
+          SectionLabel(s.about),
+          OptionRow(
+            icon: Icons.verified_user_outlined,
+            title: s.privacy,
+            subtitle: s.privacyHint,
+            onTap: () => _open(context, const PrivacyPage()),
+          ),
           const SizedBox(height: 24),
         ],
       ),

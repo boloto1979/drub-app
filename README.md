@@ -57,7 +57,7 @@ flutter run
 ## Privacy
 
 No account, ads or telemetry. Your practices stay in a database on your phone,
-and the app works without internet.
+and the app works without internet. The full text is in [PRIVACY.md](PRIVACY.md).
 
 ## Architecture
 
@@ -70,6 +70,7 @@ database, so saving a mala updates everything that shows it.
 | `lib/features/backup` | Export, import and the backup format |
 | `lib/features/welcome` | First screen |
 | `lib/features/settings` | Language, counting, groups and backup options |
+| `lib/features/privacy` | Privacy text and contact |
 | `lib/core` | Theme, routes and texts |
 | `lib/shared` | Database, preferences and common widgets |
 

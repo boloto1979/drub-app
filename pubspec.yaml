@@ -66,6 +66,7 @@ dependencies:
   async: ^2.13.1
   vibration: ^3.3.0
   wakelock_plus: ^1.5.2
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
