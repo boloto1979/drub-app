@@ -22,7 +22,7 @@ class _LanguageSelectionPageState
 
   @override
   Widget build(BuildContext context) {
-    final s = S.forLocale(_selected);
+    final s = lookupS(_selected);
 
     return Scaffold(
       backgroundColor: AppColors.lightBackground,

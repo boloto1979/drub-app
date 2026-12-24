@@ -50,6 +50,7 @@ app.*.map.json
 # Generated files
 *.g.dart
 *.freezed.dart
+lib/core/l10n/generated/
 
 # Android keys
 android/key.properties

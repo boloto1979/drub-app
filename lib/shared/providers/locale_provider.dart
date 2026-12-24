@@ -9,11 +9,6 @@ part 'locale_provider.g.dart';
 const _kLocaleKey = 'locale';
 const _kOnboardingDoneKey = 'onboarding_done';
 
-const supportedLocales = [
-  Locale('en'),
-  Locale('pt'),
-];
-
 @Riverpod(keepAlive: true)
 class LocaleNotifier extends _$LocaleNotifier {
   @override

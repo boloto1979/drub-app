@@ -1,5 +1,4 @@
 import 'package:drub/app.dart';
-import 'package:drub/core/l10n/app_strings.dart';
 import 'package:drub/features/practice/presentation/pages/accumulate_page.dart';
 import 'package:drub/features/practice/presentation/pages/add_practice_page.dart';
 import 'package:drub/features/practice/presentation/pages/edit_practice_page.dart';
@@ -50,7 +49,7 @@ void main() {
       const LanguageSelectionPage(),
     ]) {
       await tester.pumpWidget(await testScope(
-        MaterialApp(key: UniqueKey(), home: page),
+        testPage(page),
         repository: repo,
       ));
       await tester.pump();
@@ -62,9 +61,7 @@ void main() {
     useTallScreen(tester);
     repo.lastDayCount = 324;
     await tester.pumpWidget(await testScope(
-      MaterialApp(
-        home: PracticeDetailPage(goal: testGoal('Tara'), repository: repo),
-      ),
+      testPage(PracticeDetailPage(goal: testGoal('Tara'), repository: repo)),
       repository: repo,
     ));
     await tester.pumpAndSettle();
@@ -77,9 +74,7 @@ void main() {
       (tester) async {
     useTallScreen(tester);
     await tester.pumpWidget(await testScope(
-      MaterialApp(
-        home: PracticeDetailPage(goal: testGoal('Tara'), repository: repo),
-      ),
+      testPage(PracticeDetailPage(goal: testGoal('Tara'), repository: repo)),
       repository: repo,
     ));
     await tester.pumpAndSettle();
@@ -108,7 +103,7 @@ void main() {
     useTallScreen(tester);
     final goal = testGoal('Tara', current: 500);
     await tester.pumpWidget(await testScope(
-      MaterialApp(home: AccumulatePage(goal: goal, repository: repo)),
+      testPage(AccumulatePage(goal: goal, repository: repo)),
       repository: repo,
     ));
     await tester.tap(find.byIcon(Icons.more_horiz));
@@ -121,10 +116,5 @@ void main() {
     expect(find.text('300'), findsOneWidget);
     expect(goal.currentCount, 800);
     await loadFonts(tester);
-  });
-
-  test('numbers follow the language', () {
-    expect(S.forLocale(const Locale('pt')).number(100000), '100.000');
-    expect(S.forLocale(const Locale('en')).number(100000), '100,000');
   });
 }

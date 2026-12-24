@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/l10n/app_strings.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'shared/providers/locale_provider.dart';
@@ -26,12 +26,8 @@ class App extends ConsumerWidget {
       theme: AppTheme.light,
       themeMode: ThemeMode.light,
       locale: locale,
-      supportedLocales: supportedLocales,
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      supportedLocales: S.supportedLocales,
+      localizationsDelegates: S.localizationsDelegates,
       debugShowCheckedModeBanner: false,
       routerConfig: router,
     );

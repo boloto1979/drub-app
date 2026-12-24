@@ -1,3 +1,4 @@
+import 'package:drub/core/l10n/app_strings.dart';
 import 'package:drub/features/practice/data/models/practice_goal.dart';
 import 'package:drub/features/practice/data/models/practice_group.dart';
 import 'package:drub/features/practice/presentation/pages/add_practice_page.dart';
@@ -27,6 +28,9 @@ void main() {
     useTallScreen(tester);
     await tester.pumpWidget(await testScope(
       MaterialApp(
+        locale: const Locale('en'),
+        supportedLocales: S.supportedLocales,
+        localizationsDelegates: S.localizationsDelegates,
         home: Builder(
           builder: (context) => TextButton(
             onPressed: () => Navigator.push(

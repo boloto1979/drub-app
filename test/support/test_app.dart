@@ -1,3 +1,4 @@
+import 'package:drub/core/l10n/app_strings.dart';
 import 'package:drub/features/practice/data/models/practice_goal.dart';
 import 'package:drub/features/practice/data/models/practice_group.dart';
 import 'package:drub/features/practice/data/repositories/practice_repository.dart';
@@ -57,6 +58,14 @@ Future<Widget> testScope(
     child: child,
   );
 }
+
+Widget testPage(Widget page, {String language = 'en'}) => MaterialApp(
+      key: UniqueKey(),
+      locale: Locale(language),
+      supportedLocales: S.supportedLocales,
+      localizationsDelegates: S.localizationsDelegates,
+      home: page,
+    );
 
 void useTallScreen(WidgetTester tester) {
   tester.view.physicalSize = const Size(1200, 4000);
