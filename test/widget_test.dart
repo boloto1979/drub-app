@@ -86,6 +86,23 @@ void main() {
     await loadFonts(tester);
   });
 
+  testWidgets('closed menu lets taps through', (tester) async {
+    await tester.pumpWidget(await testScope(const App(), repository: repo));
+    await tester.pumpAndSettle();
+    await loadFonts(tester);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('CONFIG.'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsPage), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.more_horiz));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('CONFIG.'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsPage), findsOneWidget);
+  });
+
   testWidgets('manual count replaces the session count', (tester) async {
     useTallScreen(tester);
     final goal = testGoal('Tara', current: 500);

@@ -217,33 +217,36 @@ class _SpeedDialState extends State<_SpeedDial>
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        FadeTransition(
-          opacity: _fade,
-          child: SlideTransition(
-            position: _slide,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                _DialOption(
-                  label: s.navSettings.toUpperCase(),
-                  icon: Icons.settings_outlined,
-                  onTap: () {
-                    _close();
-                    widget.onSettings();
-                  },
-                ),
-                const SizedBox(height: 10),
-                _DialOption(
-                  label: s.addPractice,
-                  icon: Icons.add,
-                  onTap: () {
-                    _close();
-                    widget.onAddPractice();
-                  },
-                ),
-                const SizedBox(height: 18),
-              ],
+        IgnorePointer(
+          ignoring: !_open,
+          child: FadeTransition(
+            opacity: _fade,
+            child: SlideTransition(
+              position: _slide,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  _DialOption(
+                    label: s.navSettings.toUpperCase(),
+                    icon: Icons.settings_outlined,
+                    onTap: () {
+                      _close();
+                      widget.onSettings();
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                  _DialOption(
+                    label: s.addPractice,
+                    icon: Icons.add,
+                    onTap: () {
+                      _close();
+                      widget.onAddPractice();
+                    },
+                  ),
+                  const SizedBox(height: 18),
+                ],
+              ),
             ),
           ),
         ),

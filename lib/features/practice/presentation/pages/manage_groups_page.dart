@@ -137,6 +137,7 @@ class _GroupList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return ReorderableListView.builder(
       padding: const EdgeInsets.only(bottom: 100, top: 8),
+      buildDefaultDragHandles: false,
       itemCount: groups.length,
       onReorderItem: (oldIndex, newIndex) async {
         final list = [...groups];
