@@ -92,4 +92,4 @@ every language has every text.
 [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant) ·
 [Poppins](https://github.com/itfoundry/Poppins)
 
-<sub>MIT license.</sub>
+<sub>[MIT license](LICENSE).</sub>
