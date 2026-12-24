@@ -1,4 +1,5 @@
 import 'package:drub/app.dart';
+import 'package:drub/features/practice/presentation/pages/accumulate_page.dart';
 import 'package:drub/features/practice/presentation/pages/add_practice_page.dart';
 import 'package:drub/features/practice/presentation/pages/edit_practice_page.dart';
 import 'package:drub/features/practice/presentation/pages/practice_detail_page.dart';
@@ -82,6 +83,25 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.text('LAST ACCUMULATION'), findsNothing);
+    await loadFonts(tester);
+  });
+
+  testWidgets('manual count replaces the session count', (tester) async {
+    useTallScreen(tester);
+    final goal = testGoal('Tara', current: 500);
+    await tester.pumpWidget(await testScope(
+      MaterialApp(home: AccumulatePage(goal: goal, repository: repo)),
+      repository: repo,
+    ));
+    await tester.tap(find.byIcon(Icons.more_horiz));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '300');
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('300'), findsOneWidget);
+    expect(goal.currentCount, 800);
     await loadFonts(tester);
   });
 }
