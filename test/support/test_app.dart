@@ -1,6 +1,7 @@
 import 'package:drub/core/l10n/app_strings.dart';
 import 'package:drub/features/backup/data/file_backup_service.dart';
 import 'package:drub/features/backup/providers/google_backup_provider.dart';
+import 'package:drub/features/practice/data/models/accumulation_record.dart';
 import 'package:drub/features/practice/data/models/practice_goal.dart';
 import 'package:drub/features/practice/data/models/practice_group.dart';
 import 'package:drub/features/practice/data/repositories/practice_repository.dart';
@@ -18,6 +19,7 @@ class FakePracticeRepository extends Fake implements PracticeRepository {
   PracticeGoal? saved;
   int? deletedId;
   int? lastDayCount;
+  int todayCount = 0;
 
   @override
   Future<void> addGoal(PracticeGoal goal) async => saved = goal;
@@ -26,8 +28,37 @@ class FakePracticeRepository extends Fake implements PracticeRepository {
   Future<void> updateGoal(PracticeGoal goal) async => saved = goal;
 
   @override
-  Future<void> setAccumulation(PracticeGoal goal, int newTotal) async =>
-      goal.currentCount = newTotal;
+  Future<AccumulationRecord> addAccumulation(
+    PracticeGoal goal,
+    int count,
+  ) async {
+    goal.currentCount += count;
+    todayCount += count;
+    return AccumulationRecord(
+      entryId: 1,
+      count: count,
+      accumulatedBefore: null,
+      completedBefore: null,
+    );
+  }
+
+  @override
+  Future<void> undoAccumulation(
+    PracticeGoal goal,
+    AccumulationRecord record,
+  ) async {
+    goal.currentCount -= record.count;
+    todayCount -= record.count;
+  }
+
+  @override
+  Future<void> setAccumulation(PracticeGoal goal, int newTotal) async {
+    todayCount += newTotal - goal.currentCount;
+    goal.currentCount = newTotal;
+  }
+
+  @override
+  Future<int> getTodayCount(int goalId) async => todayCount;
 
   @override
   Future<void> deleteGoal(int id) async => deletedId = id;

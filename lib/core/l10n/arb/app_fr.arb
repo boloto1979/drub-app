@@ -37,7 +37,7 @@
   "completedReps": "Répétitions effectuées",
   "scheduledCompletion": "Date de fin prévue",
   "edit": "MODIFIER",
-  "addMala": "AJOUTER UN MALA",
+  "addMala": "Ajouter un mala",
   "dharmaQuote": "« Ne commets aucun acte nuisible ; cultive pleinement la vertu ; dompte entièrement ton propre esprit : tel est l’enseignement du Bouddha. »",
   "groups": "Groupes",
   "manageGroups": "Gérer les groupes",
@@ -99,5 +99,16 @@
   "backupDriveFull": "Votre Google Drive est plein. Libérez de l’espace et réessayez.",
   "backupFailed": "La sauvegarde n’a pas fonctionné. Réessayez dans un instant.",
   "notConnected": "Non connecté",
-  "signInAgain": "Se reconnecter"
+  "signInAgain": "Se reconnecter",
+  "repetitionsNow": "répétitions maintenant",
+  "totalOf": "{count} sur {target}",
+  "todayCount": "Aujourd’hui {count}",
+  "todayOfGoal": "Aujourd’hui {count} sur {goal}",
+  "dailyGoalMet": "Objectif atteint",
+  "undo": "Annuler",
+  "typeCount": "Saisir la quantité",
+  "malaRepetitions": "{count, plural, =1{1 répétition} other{{count} répétitions}}",
+  "counting": "Comptage",
+  "vibrateOnCount": "Vibrer en comptant",
+  "vibrateOnCountHint": "À chaque mala et quand l’objectif est atteint"
 }

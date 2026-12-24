@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/theme/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 
 Future<int?> showManualCountSheet(
@@ -77,13 +78,8 @@ class _ManualCountSheetState extends State<_ManualCountSheet> {
             const SizedBox(height: 24),
 
             Text(
-              widget.practiceName.toUpperCase(),
-              style: GoogleFonts.poppins(
-                color: AppColors.lightTextMuted,
-                fontSize: 9,
-                letterSpacing: 2.5,
-                fontWeight: FontWeight.w600,
-              ),
+              widget.practiceName,
+              style: AppText.caption(weight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
 

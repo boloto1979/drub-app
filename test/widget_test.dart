@@ -32,6 +32,7 @@ void main() {
       PracticeDetailPage(goal: goal, repository: repo),
       const SettingsPage(),
       const BackupPage(),
+      AccumulatePage(goal: goal, repository: repo),
       const WelcomePage(),
     ]) {
       await tester.pumpWidget(await testScope(
@@ -92,7 +93,8 @@ void main() {
       testPage(AccumulatePage(goal: goal, repository: repo)),
       repository: repo,
     ));
-    await tester.tap(find.byIcon(Icons.more_horiz));
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.edit_outlined));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '300');
     await tester.tap(find.text('OK'));

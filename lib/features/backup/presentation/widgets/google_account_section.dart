@@ -53,17 +53,11 @@ class GoogleAccountSection extends StatelessWidget {
             _ => PrimaryButton(label: s.backUpNow, onPressed: onBackUp),
           },
         ),
-        MergeSemantics(
-          child: OptionRow(
-            title: s.automaticBackup,
-            subtitle: s.automaticBackupHint,
-            onTap: () => onAutomaticChanged(!backup.automatic),
-            trailing: Switch(
-              value: backup.automatic,
-              onChanged: onAutomaticChanged,
-              activeTrackColor: AppColors.maroon,
-            ),
-          ),
+        SwitchRow(
+          title: s.automaticBackup,
+          subtitle: s.automaticBackupHint,
+          value: backup.automatic,
+          onChanged: onAutomaticChanged,
         ),
         divider,
         OptionRow(title: s.restoreFromGoogle, onTap: onRestore),

@@ -1,17 +1,25 @@
-import 'dart:io';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../shared/widgets/keep_screen_on.dart';
+import '../../../../shared/widgets/page_bar.dart';
 import '../../data/models/practice_goal.dart';
 import '../../data/repositories/practice_repository.dart';
+import '../../providers/count_vibration_provider.dart';
+import '../accumulation_session.dart';
+import '../widgets/accumulate/add_mala_button.dart';
+import '../widgets/accumulate/practice_cover.dart';
+import '../widgets/accumulate/session_figures.dart';
 import '../widgets/manual_count_sheet.dart';
 
-class AccumulatePage extends StatefulWidget {
+class AccumulatePage extends ConsumerStatefulWidget {
   final PracticeGoal goal;
   final PracticeRepository repository;
+
   const AccumulatePage({
     super.key,
     required this.goal,
@@ -19,232 +27,103 @@ class AccumulatePage extends StatefulWidget {
   });
 
   @override
-  State<AccumulatePage> createState() => _AccumulatePageState();
+  ConsumerState<AccumulatePage> createState() => _AccumulatePageState();
 }
 
-class _AccumulatePageState extends State<AccumulatePage> {
-  int _sessionCount = 0;
-  bool _saving = false;
+class _AccumulatePageState extends ConsumerState<AccumulatePage> {
+  late final _session = AccumulationSession(widget.repository, widget.goal);
 
-  Future<void> _addMala() async {
-    if (_saving) return;
-    final toAdd = widget.goal.malaSize;
-    setState(() {
-      _sessionCount += toAdd;
-      _saving = true;
-    });
-    await widget.repository.addAccumulation(widget.goal, toAdd);
-    if (mounted) setState(() => _saving = false);
-  }
-
-  Future<void> _editManually() async {
-    final result = await showManualCountSheet(
-      context,
-      practiceName: widget.goal.practiceName,
-      initialCount: _sessionCount,
-    );
-    if (result == null || !mounted) return;
-    final diff = result - _sessionCount;
-    if (diff != 0) {
-      setState(() => _saving = true);
-      await widget.repository.setAccumulation(
-        widget.goal,
-        widget.goal.currentCount + diff,
-      );
-      if (mounted) {
-        setState(() {
-          _sessionCount = result;
-          _saving = false;
-        });
-      }
-    }
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_session.load());
   }
 
   @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-
-    return Scaffold(
-        backgroundColor: AppColors.lightBackground,
-        appBar: AppBar(
-          backgroundColor: AppColors.maroon,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          leading: IconButton(
-            icon: const Icon(Icons.close, color: Colors.white),
-            onPressed: () => Navigator.pop(context),
-          ),
-          title: Text(
-            widget.goal.practiceName,
-            style: GoogleFonts.cormorantGaramond(
-              fontSize: 20,
-              color: Colors.white,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-          centerTitle: true,
-        ),
-        body: Column(
-          children: [
-            SizedBox(
-              height: MediaQuery.orientationOf(context) == Orientation.landscape
-                  ? 80
-                  : 168,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  widget.goal.imagePath != null
-                      ? Image.file(
-                          File(widget.goal.imagePath!),
-                          fit: BoxFit.cover,
-                        )
-                      : Image.asset(
-                          'assets/images/gura-placeholder.png',
-                          fit: BoxFit.cover,
-                        ),
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withValues(alpha: 0.22),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 18, 24, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        s.number(_sessionCount),
-                        style: GoogleFonts.poppins(
-                          fontSize: 68,
-                          fontWeight: FontWeight.w300,
-                          color: AppColors.lightTextPrimary,
-                          height: 1,
-                        ),
-                      ),
-                      const Spacer(),
-                      GestureDetector(
-                        onTap: _editManually,
-                        child: const Padding(
-                          padding: EdgeInsets.all(12),
-                          child: Icon(
-                            Icons.more_horiz,
-                            color: AppColors.goldDim,
-                            size: 24,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    s.accumulated.toUpperCase(),
-                    style: GoogleFonts.poppins(
-                      color: AppColors.lightTextMuted,
-                      fontSize: 9,
-                      letterSpacing: 2,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  LinearProgressIndicator(
-                    value: (widget.goal.currentCount / widget.goal.targetCount)
-                        .clamp(0.0, 1.0),
-                    backgroundColor: AppColors.lightSurfaceVariant,
-                    valueColor:
-                        const AlwaysStoppedAnimation(AppColors.maroon),
-                    minHeight: 2,
-                    borderRadius: BorderRadius.circular(1),
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    '${s.number(widget.goal.currentCount)} / ${s.number(widget.goal.targetCount)}',
-                    textAlign: TextAlign.end,
-                    style: GoogleFonts.poppins(
-                      color: AppColors.lightTextMuted,
-                      fontSize: 9,
-                      letterSpacing: 1,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            Expanded(
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: _addMala,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 120),
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: _saving
-                        ? AppColors.maroon.withValues(alpha: 0.7)
-                        : AppColors.maroon,
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(12),
-                    ),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 72,
-                        height: 72,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.18),
-                            width: 1,
-                          ),
-                        ),
-                        child: Icon(
-                          Icons.add,
-                          color: Colors.white.withValues(alpha: 0.65),
-                          size: 28,
-                        ),
-                      ),
-                      const SizedBox(height: 18),
-                      Text(
-                        s.addMala.toUpperCase(),
-                        style: GoogleFonts.poppins(
-                          color: Colors.white.withValues(alpha: 0.80),
-                          fontSize: 10,
-                          letterSpacing: 2.5,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '· ${widget.goal.malaSize} ·',
-                        style: GoogleFonts.poppins(
-                          color: Colors.white.withValues(alpha: 0.35),
-                          fontSize: 9,
-                          letterSpacing: 2,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-    );
+  void dispose() {
+    _session.dispose();
+    super.dispose();
   }
+
+  Future<void> _addMala() async {
+    final goalJustMet = await _session.addMala();
+    if (!mounted || !ref.read(vibrateOnCountProvider)) return;
+    final vibration = ref.read(countVibrationProvider);
+    await (goalJustMet ? vibration.dailyGoalMet() : vibration.mala());
+  }
+
+  Future<void> _typeCount() async {
+    final count = await showManualCountSheet(
+      context,
+      practiceName: widget.goal.practiceName,
+      initialCount: _session.count,
+    );
+    if (count == null) return;
+    final goalJustMet = await _session.replaceCount(count);
+    if (!mounted || !goalJustMet || !ref.read(vibrateOnCountProvider)) return;
+    await ref.read(countVibrationProvider).dailyGoalMet();
+  }
+
+  @override
+  Widget build(BuildContext context) => KeepScreenOn(
+        child: Scaffold(
+          backgroundColor: AppColors.lightBackground,
+          appBar: PageBar(widget.goal.practiceName),
+          body: ListenableBuilder(
+            listenable: _session,
+            builder: (context, _) => LayoutBuilder(
+              builder: (context, constraints) =>
+                  constraints.maxWidth > constraints.maxHeight
+                      ? _wide()
+                      : _tall(constraints.maxHeight),
+            ),
+          ),
+        ),
+      );
+
+  Widget _tall(double height) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: (height * 0.215).clamp(0, 168),
+            child: PracticeCover(imagePath: widget.goal.imagePath),
+          ),
+          _figures(),
+          Expanded(
+            child: _addButton(
+              const BorderRadius.vertical(top: Radius.circular(12)),
+            ),
+          ),
+        ],
+      );
+
+  Widget _wide() => Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: SafeArea(
+              right: false,
+              child: SingleChildScrollView(child: _figures()),
+            ),
+          ),
+          Expanded(
+            child: _addButton(
+              const BorderRadius.horizontal(left: Radius.circular(12)),
+            ),
+          ),
+        ],
+      );
+
+  Widget _figures() => SessionFigures(
+        session: _session,
+        onTypeCount: _typeCount,
+        onUndo: _session.undo,
+      );
+
+  Widget _addButton(BorderRadius borderRadius) => AddMalaButton(
+        label: S.of(context).addMala,
+        malaSize: widget.goal.malaSize,
+        borderRadius: borderRadius,
+        onTap: _addMala,
+      );
 }

@@ -8,6 +8,7 @@ import '../../../../shared/widgets/option_row.dart';
 import '../../../../shared/widgets/page_bar.dart';
 import '../../../backup/presentation/pages/backup_page.dart';
 import '../../../practice/presentation/pages/manage_groups_page.dart';
+import '../../../practice/providers/count_vibration_provider.dart';
 import '../widgets/backup_row.dart';
 import '../widgets/language_sheet.dart';
 
@@ -31,6 +32,14 @@ class SettingsPage extends ConsumerWidget {
             subtitle: followsPhone ? s.sameAsPhone : null,
             onTap: () => showLanguageSheet(context),
           ),
+          SectionLabel(s.counting),
+          SwitchRow(
+            icon: Icons.vibration,
+            title: s.vibrateOnCount,
+            subtitle: s.vibrateOnCountHint,
+            value: ref.watch(vibrateOnCountProvider),
+            onChanged: ref.read(vibrateOnCountProvider.notifier).change,
+          ),
           SectionLabel(s.groups),
           OptionRow(
             icon: Icons.folder_outlined,
@@ -39,6 +48,7 @@ class SettingsPage extends ConsumerWidget {
           ),
           SectionLabel(s.backup),
           BackupRow(onTap: () => _open(context, const BackupPage())),
+          const SizedBox(height: 24),
         ],
       ),
     );

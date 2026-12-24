@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' show DateUtils;
 import 'package:isar/isar.dart';
 
+import '../models/accumulation_record.dart';
 import '../models/practice_goal.dart';
 import '../models/practice_entry.dart';
 
@@ -87,20 +88,35 @@ class PracticeRepository {
     return null;
   }
 
-  Future<void> addAccumulation(PracticeGoal goal, int count) async {
-    await _isar.writeTxn(() async {
-      goal.currentCount += count;
-      goal.lastAccumulatedAt = DateTime.now();
+  Future<AccumulationRecord> addAccumulation(PracticeGoal goal, int count) =>
+      _isar.writeTxn(() async {
+        final accumulatedBefore = goal.lastAccumulatedAt;
+        final completedBefore = goal.completedAt;
 
-      if (goal.currentCount >= goal.targetCount) {
-        goal.completedAt = DateTime.now();
-      }
+        goal.currentCount += count;
+        goal.lastAccumulatedAt = DateTime.now();
+        if (goal.currentCount >= goal.targetCount) {
+          goal.completedAt ??= DateTime.now();
+        }
 
-      await _isar.practiceGoals.put(goal);
+        await _isar.practiceGoals.put(goal);
+        return AccumulationRecord(
+          entryId: await _record(goal, count),
+          count: count,
+          accumulatedBefore: accumulatedBefore,
+          completedBefore: completedBefore,
+        );
+      });
 
-      await _record(goal, count);
-    });
-  }
+  Future<void> undoAccumulation(PracticeGoal goal, AccumulationRecord record) =>
+      _isar.writeTxn(() async {
+        goal
+          ..currentCount -= record.count
+          ..lastAccumulatedAt = record.accumulatedBefore
+          ..completedAt = record.completedBefore;
+        await _isar.practiceGoals.put(goal);
+        await _isar.practiceEntrys.delete(record.entryId);
+      });
 
   Future<void> setAccumulation(PracticeGoal goal, int newTotal) async {
     await _isar.writeTxn(() async {
@@ -109,7 +125,7 @@ class PracticeRepository {
       goal.lastAccumulatedAt = DateTime.now();
 
       if (newTotal >= goal.targetCount) {
-        goal.completedAt = DateTime.now();
+        goal.completedAt ??= DateTime.now();
       } else {
         goal.completedAt = null;
       }
@@ -120,7 +136,7 @@ class PracticeRepository {
     });
   }
 
-  Future<void> _record(PracticeGoal goal, int count) =>
+  Future<int> _record(PracticeGoal goal, int count) =>
       _isar.practiceEntrys.put(
         PracticeEntry()
           ..goalId = goal.id

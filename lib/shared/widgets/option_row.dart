@@ -71,3 +71,42 @@ class OptionRow extends StatelessWidget {
         ),
       );
 }
+
+class SwitchRow extends StatelessWidget {
+  final IconData? icon;
+  final String title;
+  final String? subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  const SwitchRow({
+    super.key,
+    this.icon,
+    required this.title,
+    this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+        child: OptionRow(
+          icon: icon,
+          title: title,
+          subtitle: subtitle,
+          onTap: () => onChanged(!value),
+          trailing: Switch(
+            value: value,
+            onChanged: onChanged,
+            activeTrackColor: AppColors.maroon,
+            inactiveTrackColor: AppColors.lightBackground,
+            inactiveThumbColor: AppColors.lightTextSecondary,
+            trackOutlineColor: WidgetStateProperty.resolveWith(
+              (states) => states.contains(WidgetState.selected)
+                  ? AppColors.maroon
+                  : AppColors.lightTextSecondary,
+            ),
+          ),
+        ),
+      );
+}

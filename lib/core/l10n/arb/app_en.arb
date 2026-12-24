@@ -37,7 +37,7 @@
   "completedReps": "Completed repetitions",
   "scheduledCompletion": "Scheduled completion date",
   "edit": "EDIT",
-  "addMala": "ADD MALA",
+  "addMala": "Add mala",
   "dharmaQuote": "\"Commit not a single unwholesome deed; cultivate a wealth of virtue; tame this mind of ours — this is the teaching of the Buddha.\"",
   "groups": "Groups",
   "manageGroups": "Manage groups",
@@ -148,5 +148,50 @@
   "backupDriveFull": "Your Google Drive is full. Free up some space and try again.",
   "backupFailed": "The backup did not work. Try again in a moment.",
   "notConnected": "Not connected",
-  "signInAgain": "Sign in again"
+  "signInAgain": "Sign in again",
+  "repetitionsNow": "repetitions now",
+  "totalOf": "{count} of {target}",
+  "@totalOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "todayCount": "Today {count}",
+  "@todayCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "todayOfGoal": "Today {count} of {goal}",
+  "@todayOfGoal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyGoalMet": "Goal met",
+  "undo": "Undo",
+  "typeCount": "Type the count",
+  "malaRepetitions": "{count, plural, =1{1 repetition} other{{count} repetitions}}",
+  "@malaRepetitions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "counting": "Counting",
+  "vibrateOnCount": "Vibrate when counting",
+  "vibrateOnCountHint": "On each mala and when the goal is met"
 }

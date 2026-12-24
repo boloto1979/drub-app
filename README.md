@@ -31,7 +31,7 @@ room in the mind. Drub holds the count, so you can go back to the practice.
 
 ## Features
 
-- 📿 **One tap, one mala.** The whole lower half of the screen is the button, so you can count without looking.
+- 📿 **One tap, one mala.** The whole lower half of the screen is the button, so you can count without looking. A tap too many can be undone.
 - 🎯 **A target and a pace.** Pick a daily goal and see when you finish, or pick the date and see how much to do each day.
 - 🪷 **Made for ngöndro.** Group your practices, put them in order and give each one its own image and mala size.
 - 📈 **Where you are.** Total done, what remains and the last day you practiced.
@@ -69,7 +69,7 @@ database, so saving a mala updates everything that shows it.
 | `lib/features/practice` | Practices, groups, counting and history |
 | `lib/features/backup` | Export, import and the backup format |
 | `lib/features/welcome` | First screen |
-| `lib/features/settings` | Language, groups and backup options |
+| `lib/features/settings` | Language, counting, groups and backup options |
 | `lib/core` | Theme, routes and texts |
 | `lib/shared` | Database, preferences and common widgets |
 
