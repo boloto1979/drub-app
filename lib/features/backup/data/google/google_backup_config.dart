@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
 
 abstract final class GoogleBackupConfig {
-  static const serverClientId = '';
+  static const serverClientId =
+      '367772108353-odk9lriuure91tmgdnhfant54jilefhf.apps.googleusercontent.com';
   static const iosClientId = '';
 
   static bool get isAvailable => switch (defaultTargetPlatform) {
