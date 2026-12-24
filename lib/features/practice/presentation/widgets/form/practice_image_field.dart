@@ -46,7 +46,10 @@ class PracticeImageField extends StatelessWidget {
   }
 
   Future<void> _pick() async {
-    final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      requestFullMetadata: false,
+    );
     if (picked == null) return;
     final store = await PracticeImageStore.open();
     onPicked(await store.copyFrom(picked.path));
