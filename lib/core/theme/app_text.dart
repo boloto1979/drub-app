@@ -57,4 +57,20 @@ abstract final class AppText {
         fontWeight: weight,
         height: 1.54,
       );
+
+  static TextStyle label({Color color = AppColors.lightTextSecondary}) =>
+      GoogleFonts.poppins(
+        color: color,
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 1,
+        height: 1.5,
+      );
+
+  static TextStyle action({Color? color}) => GoogleFonts.poppins(
+        color: color,
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 1,
+      );
 }

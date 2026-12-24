@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../../core/theme/app_text.dart';
 import '../../../../../core/theme/app_theme.dart';
 
 class LabeledField extends StatelessWidget {
@@ -16,12 +16,7 @@ class LabeledField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: GoogleFonts.poppins(
-            color: AppColors.goldDim,
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 2,
-          ),
+          style: AppText.label(color: AppColors.goldDim),
         ),
         const SizedBox(height: 8),
         child,
@@ -132,12 +127,7 @@ class MalaSizeField extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 16, 4, 16),
               child: Text(
                 '$size',
-                style: GoogleFonts.poppins(
-                  color: AppColors.goldDim,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 1,
-                ),
+                style: AppText.button(color: AppColors.goldDim),
               ),
             ),
           ),

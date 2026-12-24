@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/theme/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 
 Future<bool> confirmPracticeDeletion(BuildContext context) async {
@@ -29,24 +29,14 @@ class _DeletePracticeDialog extends StatelessWidget {
           onPressed: () => Navigator.pop(context, false),
           child: Text(
             s.cancel,
-            style: GoogleFonts.poppins(
-              color: AppColors.lightTextSecondary,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 1.5,
-              fontSize: 11,
-            ),
+            style: AppText.action(color: AppColors.lightTextSecondary),
           ),
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, true),
           child: Text(
             s.confirm,
-            style: GoogleFonts.poppins(
-              color: AppColors.maroon,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1.5,
-              fontSize: 11,
-            ),
+            style: AppText.action(color: AppColors.maroon),
           ),
         ),
       ],

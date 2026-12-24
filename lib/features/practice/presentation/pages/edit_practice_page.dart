@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/theme/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../data/models/practice_goal.dart';
 import '../../data/repositories/practice_repository.dart';
@@ -64,11 +64,7 @@ class _DeleteButton extends StatelessWidget {
       icon: const Icon(Icons.delete_outline, size: 16),
       label: Text(
         S.of(context).delete,
-        style: GoogleFonts.poppins(
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          letterSpacing: 2,
-        ),
+        style: AppText.action(),
       ),
     );
   }

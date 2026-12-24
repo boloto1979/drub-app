@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/router/app_router.dart';
+import '../../../../core/theme/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/mantra_banner.dart';
 import '../../../../shared/widgets/quote_widget.dart';
@@ -137,15 +138,16 @@ class _GroupHeader extends StatelessWidget {
     return Row(
       children: [
         Expanded(child: Container(height: 1, color: AppColors.lightDivider)),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text(
-            name.toUpperCase(),
-            style: GoogleFonts.poppins(
-              color: AppColors.goldDim,
-              fontSize: 9,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 2.5,
+        ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: MediaQuery.sizeOf(context).width * 0.7,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Text(
+              name.toUpperCase(),
+              textAlign: TextAlign.center,
+              style: AppText.label(color: AppColors.goldDim),
             ),
           ),
         ),
@@ -307,12 +309,7 @@ class _DialOption extends StatelessWidget {
           children: [
             Text(
               label,
-              style: GoogleFonts.poppins(
-                color: AppColors.lightTextPrimary,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1.5,
-              ),
+              style: AppText.action(color: AppColors.lightTextPrimary),
             ),
             const SizedBox(width: 14),
             Icon(icon, color: AppColors.maroon, size: 16),
@@ -369,13 +366,12 @@ class _HeaderTitle extends StatelessWidget {
         Flexible(
           child: Padding(
             padding: const EdgeInsets.only(bottom: 6),
-            child: Text(
-              S.of(context).accumulations,
-              style: GoogleFonts.poppins(
-                color: Colors.white.withValues(alpha: 0.35),
-                fontSize: 9,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 3,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                S.of(context).accumulations,
+                style:
+                    AppText.label(color: Colors.white.withValues(alpha: 0.75)),
               ),
             ),
           ),
@@ -424,12 +420,7 @@ class _EmptyState extends StatelessWidget {
             onPressed: onAdd,
             child: Text(
               s.addPractice,
-              style: GoogleFonts.poppins(
-                color: AppColors.goldDim,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 2,
-              ),
+              style: AppText.action(color: AppColors.goldDim),
             ),
           ),
         ],

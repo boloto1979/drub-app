@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../../core/l10n/app_strings.dart';
+import '../../../../../core/theme/app_text.dart';
 import '../../../../../core/theme/app_theme.dart';
 import '../../../data/practice_image_store.dart';
 
@@ -72,11 +72,7 @@ class _EmptyImage extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           S.of(context).addImage,
-          style: GoogleFonts.poppins(
-            color: AppColors.lightTextMuted,
-            fontSize: 10,
-            letterSpacing: 2,
-          ),
+          style: AppText.label(),
         ),
       ],
     );

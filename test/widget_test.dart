@@ -72,6 +72,7 @@ void main() {
   });
 
   testWidgets('closed menu lets taps through', (tester) async {
+    usePhoneScreen(tester, size: const Size(400, 1200));
     await tester.pumpWidget(await testScope(const App(), repository: repo));
     await tester.pumpAndSettle();
     await loadFonts(tester);

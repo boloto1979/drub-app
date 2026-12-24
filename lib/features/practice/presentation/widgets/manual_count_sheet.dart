@@ -119,7 +119,7 @@ class _ManualCountSheetState extends State<_ManualCountSheet> {
                   child: OutlinedButton(
                     onPressed: () => Navigator.pop(context),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.lightTextMuted,
+                      foregroundColor: AppColors.lightTextSecondary,
                       side: const BorderSide(
                         color: AppColors.lightDivider,
                         width: 1,
@@ -131,11 +131,7 @@ class _ManualCountSheetState extends State<_ManualCountSheet> {
                     ),
                     child: Text(
                       s.cancel,
-                      style: GoogleFonts.poppins(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 1.5,
-                      ),
+                      style: AppText.action(),
                     ),
                   ),
                 ),
@@ -153,12 +149,7 @@ class _ManualCountSheetState extends State<_ManualCountSheet> {
                     ),
                     child: Text(
                       'OK',
-                      style: GoogleFonts.poppins(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 2,
-                        color: Colors.white,
-                      ),
+                      style: AppText.action(color: Colors.white),
                     ),
                   ),
                 ),

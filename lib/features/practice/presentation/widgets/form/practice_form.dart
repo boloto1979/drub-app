@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/l10n/app_strings.dart';
+import '../../../../../core/theme/app_text.dart';
 import '../../../../../core/theme/app_theme.dart';
 import '../../../data/models/practice_goal.dart';
 import '../../../data/models/practice_group.dart';
@@ -254,11 +255,7 @@ class _PracticeFormState extends ConsumerState<PracticeForm> {
               onPressed: _saving ? null : _submit,
               child: Text(
                 _saving ? s.saving : widget.submitLabel,
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 2,
-                  fontSize: 11,
-                ),
+                style: AppText.action(),
               ),
             ),
             if (widget.footer case final footer?) ...[

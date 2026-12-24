@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/theme/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../data/models/practice_group.dart';
 import '../../providers/practice_providers.dart';
@@ -96,12 +97,7 @@ class ManageGroupsPage extends ConsumerWidget {
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(
               s.cancel,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1.5,
-                color: AppColors.lightTextMuted,
-              ),
+              style: AppText.action(color: AppColors.lightTextSecondary),
             ),
           ),
           FilledButton(
@@ -112,11 +108,7 @@ class ManageGroupsPage extends ConsumerWidget {
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(
               s.save,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.5,
-              ),
+              style: AppText.action(),
             ),
           ),
         ],
@@ -239,12 +231,7 @@ class _GroupTile extends ConsumerWidget {
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(
               s.cancel,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1.5,
-                color: AppColors.lightTextMuted,
-              ),
+              style: AppText.action(color: AppColors.lightTextSecondary),
             ),
           ),
           FilledButton(
@@ -255,11 +242,7 @@ class _GroupTile extends ConsumerWidget {
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(
               s.save,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.5,
-              ),
+              style: AppText.action(),
             ),
           ),
         ],
@@ -286,35 +269,21 @@ class _GroupTile extends ConsumerWidget {
         ),
         content: Text(
           s.deleteGroupMessage,
-          style: GoogleFonts.poppins(
-            fontSize: 12,
-            color: AppColors.lightTextSecondary,
-            height: 1.6,
-          ),
+          style: AppText.body(),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(
               s.cancel,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1.5,
-                color: AppColors.lightTextSecondary,
-              ),
+              style: AppText.action(color: AppColors.lightTextSecondary),
             ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(
               s.delete,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.5,
-                color: AppColors.maroon,
-              ),
+              style: AppText.action(color: AppColors.maroon),
             ),
           ),
         ],

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/theme/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../data/models/practice_goal.dart';
 import '../../data/repositories/practice_repository.dart';
@@ -74,7 +75,7 @@ class _ImageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasImage = goal.imagePath != null;
-    final height = hasImage ? 120.0 : 90.0;
+    final height = hasImage ? 120.0 : 104.0;
 
     return SizedBox(
       height: height,
@@ -125,10 +126,8 @@ class _ImageHeader extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   'Mala · ${goal.malaSize}',
-                  style: GoogleFonts.poppins(
-                    color: Colors.white.withValues(alpha: 0.55),
-                    fontSize: 9,
-                    letterSpacing: 1.5,
+                  style: AppText.label(
+                    color: Colors.white.withValues(alpha: 0.9),
                   ),
                 ),
               ],
@@ -158,33 +157,31 @@ class _ProgressSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             children: [
-              Text(
-                s.number(goal.currentCount),
-                style: GoogleFonts.poppins(
-                  color: AppColors.lightTextPrimary,
-                  fontSize: 26,
-                  fontWeight: FontWeight.w500,
-                  height: 1,
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    s.number(goal.currentCount),
+                    style: GoogleFonts.poppins(
+                      color: AppColors.lightTextPrimary,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w500,
+                      height: 1,
+                    ),
+                  ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 12),
               Text(
                 '$pct%',
-                style: GoogleFonts.poppins(
-                  color: AppColors.maroon.withValues(alpha: 0.6),
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 1,
-                ),
+                style: AppText.caption(weight: FontWeight.w600)
+                    .copyWith(color: AppColors.maroon),
               ),
               const SizedBox(width: 10),
               Text(
                 s.number(goal.targetCount),
-                style: GoogleFonts.poppins(
-                  color: AppColors.lightTextMuted,
-                  fontSize: 11,
-                  letterSpacing: 0.5,
-                ),
+                style: AppText.caption(),
               ),
             ],
           ),
@@ -212,52 +209,34 @@ class _MetaRow extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 14),
-      child: Row(
+      child: Wrap(
+        spacing: 20,
         children: [
-          _Label(s.accumulated),
-          const SizedBox(width: 4),
-          Text(
-            s.number(goal.currentCount),
-            style: GoogleFonts.poppins(
-              color: AppColors.lightTextSecondary,
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          if (goal.remaining > 0) ...[
-            const SizedBox(width: 20),
-            _Label(s.remaining),
-            const SizedBox(width: 4),
-            Text(
-              s.number(goal.remaining),
-              style: GoogleFonts.poppins(
-                color: AppColors.lightTextSecondary,
-                fontSize: 11,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
+          _Figure(label: s.accumulated, value: s.number(goal.currentCount)),
+          if (goal.remaining > 0)
+            _Figure(label: s.remaining, value: s.number(goal.remaining)),
         ],
       ),
     );
   }
 }
 
-class _Label extends StatelessWidget {
-  final String text;
-  const _Label(this.text);
+class _Figure extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _Figure({required this.label, required this.value});
 
   @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: GoogleFonts.poppins(
-        color: AppColors.lightTextMuted,
-        fontSize: 9,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 1.5,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(text: '$label ', style: AppText.label()),
+            TextSpan(
+              text: value,
+              style: AppText.caption(weight: FontWeight.w500),
+            ),
+          ],
+        ),
+      );
 }
-

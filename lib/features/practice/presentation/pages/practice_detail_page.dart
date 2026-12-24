@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/theme/app_text.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../data/models/practice_goal.dart';
 import '../../data/repositories/practice_repository.dart';
@@ -60,11 +61,7 @@ class PracticeDetailPage extends StatelessWidget {
                     onPressed: () => _showAccumulateSheet(context, goal),
                     child: Text(
                       s.accumulate,
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 2,
-                        fontSize: 11,
-                      ),
+                      style: AppText.action(),
                     ),
                   ),
                 ),
@@ -90,11 +87,7 @@ class PracticeDetailPage extends StatelessWidget {
                   ),
                   child: Text(
                     s.edit,
-                    style: GoogleFonts.poppins(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 2,
-                    ),
+                    style: AppText.action(),
                   ),
                 ),
               ],
@@ -262,18 +255,12 @@ class _CountRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: GoogleFonts.poppins(
-            color: AppColors.lightTextMuted,
-            fontSize: 11,
-            letterSpacing: 1.5,
-          ),
-        ),
+        Flexible(child: Text(label, style: AppText.caption())),
+        const SizedBox(width: 16),
         Text(
           value,
           style: GoogleFonts.poppins(
-            color: highlight ? AppColors.lightTextPrimary : AppColors.lightTextMuted,
+            color: highlight ? AppColors.lightTextPrimary : AppColors.lightTextSecondary,
             fontWeight: highlight ? FontWeight.w500 : FontWeight.w300,
             fontSize: 28,
           ),
@@ -299,11 +286,7 @@ class _StatRow extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              style: GoogleFonts.poppins(
-                color: AppColors.lightTextSecondary,
-                fontSize: 12,
-                letterSpacing: 1,
-              ),
+              style: AppText.caption(),
             ),
           ),
           const SizedBox(width: 16),
