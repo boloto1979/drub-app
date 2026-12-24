@@ -1,4 +1,5 @@
 import 'package:drub/app.dart';
+import 'package:drub/core/l10n/app_strings.dart';
 import 'package:drub/features/practice/presentation/pages/accumulate_page.dart';
 import 'package:drub/features/practice/presentation/pages/add_practice_page.dart';
 import 'package:drub/features/practice/presentation/pages/edit_practice_page.dart';
@@ -120,5 +121,10 @@ void main() {
     expect(find.text('300'), findsOneWidget);
     expect(goal.currentCount, 800);
     await loadFonts(tester);
+  });
+
+  test('numbers follow the language', () {
+    expect(S.forLocale(const Locale('pt')).number(100000), '100.000');
+    expect(S.forLocale(const Locale('en')).number(100000), '100,000');
   });
 }

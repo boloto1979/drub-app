@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../shared/providers/locale_provider.dart';
 
@@ -16,6 +17,9 @@ class S {
   static S forLocale(Locale locale) => S._(locale);
 
   bool get _isPt => locale.languageCode == 'pt';
+
+  String number(int value) =>
+      NumberFormat.decimalPattern(locale.languageCode).format(value);
 
   String get appTitle => 'སྒྲུབ།';
 

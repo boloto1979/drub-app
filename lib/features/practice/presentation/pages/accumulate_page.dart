@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -64,7 +63,6 @@ class _AccumulatePageState extends State<AccumulatePage> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final numFmt = NumberFormat.decimalPattern();
 
     return Scaffold(
         backgroundColor: AppColors.lightBackground,
@@ -129,7 +127,7 @@ class _AccumulatePageState extends State<AccumulatePage> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        numFmt.format(_sessionCount),
+                        s.number(_sessionCount),
                         style: GoogleFonts.poppins(
                           fontSize: 68,
                           fontWeight: FontWeight.w300,
@@ -173,7 +171,7 @@ class _AccumulatePageState extends State<AccumulatePage> {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    '${numFmt.format(widget.goal.currentCount)} / ${numFmt.format(widget.goal.targetCount)}',
+                    '${s.number(widget.goal.currentCount)} / ${s.number(widget.goal.targetCount)}',
                     textAlign: TextAlign.end,
                     style: GoogleFonts.poppins(
                       color: AppColors.lightTextMuted,

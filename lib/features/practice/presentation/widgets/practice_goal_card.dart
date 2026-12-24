@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -147,7 +146,7 @@ class _ProgressSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fmt = NumberFormat.decimalPattern();
+    final s = S.of(context);
     final pct = (goal.progressPercent * 100).round();
 
     return Padding(
@@ -160,7 +159,7 @@ class _ProgressSection extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(
-                fmt.format(goal.currentCount),
+                s.number(goal.currentCount),
                 style: GoogleFonts.poppins(
                   color: AppColors.lightTextPrimary,
                   fontSize: 26,
@@ -180,7 +179,7 @@ class _ProgressSection extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Text(
-                fmt.format(goal.targetCount),
+                s.number(goal.targetCount),
                 style: GoogleFonts.poppins(
                   color: AppColors.lightTextMuted,
                   fontSize: 11,
@@ -210,7 +209,6 @@ class _MetaRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final fmt = NumberFormat.decimalPattern();
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 14),
@@ -219,7 +217,7 @@ class _MetaRow extends StatelessWidget {
           _Label(s.accumulated),
           const SizedBox(width: 4),
           Text(
-            fmt.format(goal.currentCount),
+            s.number(goal.currentCount),
             style: GoogleFonts.poppins(
               color: AppColors.lightTextSecondary,
               fontSize: 11,
@@ -231,7 +229,7 @@ class _MetaRow extends StatelessWidget {
             _Label(s.remaining),
             const SizedBox(width: 4),
             Text(
-              fmt.format(goal.remaining),
+              s.number(goal.remaining),
               style: GoogleFonts.poppins(
                 color: AppColors.lightTextSecondary,
                 fontSize: 11,

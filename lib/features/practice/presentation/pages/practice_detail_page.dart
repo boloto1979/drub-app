@@ -37,7 +37,6 @@ class PracticeDetailPage extends StatelessWidget {
   Widget _buildScaffold(BuildContext context, PracticeGoal goal) {
     final s = S.of(context);
     final fmt = DateFormat('dd/MM/yyyy');
-    final numFmt = NumberFormat.decimalPattern();
     final hasImage = goal.imagePath != null;
 
     return Scaffold(
@@ -162,12 +161,12 @@ class PracticeDetailPage extends StatelessWidget {
               delegate: SliverChildListDelegate([
                 _CountRow(
                   label: s.requiredReps,
-                  value: numFmt.format(goal.targetCount),
+                  value: s.number(goal.targetCount),
                 ),
                 const SizedBox(height: 4),
                 _CountRow(
                   label: s.completedReps,
-                  value: numFmt.format(goal.currentCount),
+                  value: s.number(goal.currentCount),
                   highlight: true,
                 ),
                 const SizedBox(height: 16),
@@ -191,7 +190,7 @@ class PracticeDetailPage extends StatelessWidget {
                 if (goal.dailyGoal != null && goal.dailyGoal! > 0) ...[
                   _StatRow(
                     label: s.daily,
-                    value: numFmt.format(goal.dailyGoal!),
+                    value: s.number(goal.dailyGoal!),
                   ),
                   if (goal.estimatedCompletionDate != null)
                     _StatRow(
@@ -202,7 +201,7 @@ class PracticeDetailPage extends StatelessWidget {
                 if (goal.remaining > 0)
                   _StatRow(
                     label: s.remaining,
-                    value: numFmt.format(goal.remaining),
+                    value: s.number(goal.remaining),
                   ),
                 if (goal.completedAt != null)
                   _StatRow(
@@ -241,9 +240,10 @@ class _LastAccumulationRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final count = ref.watch(lastDayCountProvider(goalId)).valueOrNull;
     if (count == null) return const SizedBox.shrink();
+    final s = S.of(context);
     return _StatRow(
-      label: S.of(context).lastAccumulation,
-      value: NumberFormat.decimalPattern().format(count),
+      label: s.lastAccumulation,
+      value: s.number(count),
     );
   }
 }
