@@ -20,16 +20,38 @@ class PracticeRepository {
   Future<void> addGoal(PracticeGoal goal) =>
       _isar.writeTxn(() => _isar.practiceGoals.put(goal));
 
-  Future<void> deleteGoal(int id) =>
-      _isar.writeTxn(() => _isar.practiceGoals.delete(id));
+  Future<void> deleteGoal(int id) => _isar.writeTxn(() async {
+        await _isar.practiceEntrys.filter().goalIdEqualTo(id).deleteAll();
+        await _isar.practiceGoals.delete(id);
+      });
 
-  Future<int> getTodayCount(String practiceName) async {
+  /// Links entries recorded before [PracticeEntry.goalId] existed to their
+  /// practice. Entries older than the practice belong to a deleted one that had
+  /// the same name, and ambiguous names are left alone.
+  Future<void> linkLegacyEntries() async {
+    final unlinked =
+        await _isar.practiceEntrys.filter().goalIdIsNull().findAll();
+    if (unlinked.isEmpty) return;
+
+    final goals = await getAll();
+    final linked = <PracticeEntry>[];
+    for (final entry in unlinked) {
+      final owners = goals.where((g) =>
+          g.practiceName == entry.practiceName &&
+          !entry.date.isBefore(g.startedAt));
+      if (owners.length == 1) linked.add(entry..goalId = owners.first.id);
+    }
+    if (linked.isEmpty) return;
+    await _isar.writeTxn(() => _isar.practiceEntrys.putAll(linked));
+  }
+
+  Future<int> getTodayCount(int goalId) async {
     final now = DateTime.now();
     final startOfDay = DateTime(now.year, now.month, now.day);
     final endOfDay = startOfDay.add(const Duration(days: 1));
     final entries = await _isar.practiceEntrys
         .filter()
-        .practiceNameEqualTo(practiceName)
+        .goalIdEqualTo(goalId)
         .dateBetween(startOfDay, endOfDay)
         .findAll();
     return entries.fold<int>(0, (sum, e) => sum + e.count);
@@ -48,6 +70,7 @@ class PracticeRepository {
 
       await _isar.practiceEntrys.put(
         PracticeEntry()
+          ..goalId = goal.id
           ..practiceName = goal.practiceName
           ..count = count
           ..date = DateTime.now(),
@@ -72,6 +95,7 @@ class PracticeRepository {
       if (diff != 0) {
         await _isar.practiceEntrys.put(
           PracticeEntry()
+            ..goalId = goal.id
             ..practiceName = goal.practiceName
             ..count = diff
             ..date = DateTime.now(),

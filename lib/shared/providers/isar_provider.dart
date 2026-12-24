@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../features/practice/data/models/practice_entry.dart';
 import '../../features/practice/data/models/practice_goal.dart';
 import '../../features/practice/data/models/practice_group.dart';
+import '../../features/practice/data/repositories/practice_repository.dart';
 import '../../features/library/data/models/library_item.dart';
 import '../../features/library/data/models/annotation.dart';
 import '../../features/calendar/data/models/sacred_date.dart';
@@ -16,7 +17,7 @@ part 'isar_provider.g.dart';
 Future<Isar> isar(Ref ref) async {
   final dir = await getApplicationDocumentsDirectory();
 
-  return Isar.open(
+  final isar = await Isar.open(
     [
       PracticeEntrySchema,
       PracticeGoalSchema,
@@ -27,4 +28,6 @@ Future<Isar> isar(Ref ref) async {
     ],
     directory: dir.path,
   );
+  await PracticeRepository(isar).linkLegacyEntries();
+  return isar;
 }
