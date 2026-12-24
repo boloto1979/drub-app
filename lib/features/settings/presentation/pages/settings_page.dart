@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -10,10 +9,7 @@ import '../../../../shared/widgets/page_bar.dart';
 import '../../../backup/presentation/pages/backup_page.dart';
 import '../../../practice/presentation/pages/manage_groups_page.dart';
 import '../widgets/backup_row.dart';
-import '../widgets/contribute_card.dart';
 import '../widgets/language_sheet.dart';
-
-const _stripeUrl = 'https://buy.stripe.com/PLACEHOLDER';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -26,7 +22,6 @@ class SettingsPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.lightBackground,
       appBar: PageBar(s.navSettings),
-      bottomNavigationBar: ContributeCard(onTap: _openStripe),
       body: ListView(
         children: [
           SectionLabel(s.language),
@@ -53,11 +48,4 @@ class SettingsPage extends ConsumerWidget {
         context,
         MaterialPageRoute<void>(builder: (_) => page),
       );
-
-  Future<void> _openStripe() async {
-    final uri = Uri.parse(_stripeUrl);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
 }
