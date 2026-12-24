@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:drub/core/l10n/app_strings.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 void main() {
   Map<String, dynamic> texts(String language) => {
@@ -19,6 +20,17 @@ void main() {
       expect(translated.keys.toSet(), expected, reason: '$locale');
       expect(translated.values, everyElement(isNotEmpty), reason: '$locale');
     }
+  });
+
+  test('dates follow the language', () async {
+    await initializeDateFormatting();
+    String format(String language) =>
+        lookupS(Locale(language)).date(DateTime(2026, 5, 4));
+
+    expect(format('pt'), '4 de mai. de 2026');
+    expect(format('en'), 'May 4, 2026');
+    expect(format('es'), '4 may 2026');
+    expect(format('fr'), '4 mai 2026');
   });
 
   test('numbers follow the language', () {

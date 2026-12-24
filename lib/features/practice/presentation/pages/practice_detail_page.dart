@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -36,7 +35,6 @@ class PracticeDetailPage extends StatelessWidget {
 
   Widget _buildScaffold(BuildContext context, PracticeGoal goal) {
     final s = S.of(context);
-    final fmt = DateFormat('dd/MM/yyyy');
     final hasImage = goal.imagePath != null;
 
     return Scaffold(
@@ -180,11 +178,11 @@ class PracticeDetailPage extends StatelessWidget {
                 const SizedBox(height: 28),
                 const Divider(color: AppColors.lightDivider),
                 const SizedBox(height: 20),
-                _StatRow(label: s.started, value: fmt.format(goal.startedAt)),
+                _StatRow(label: s.started, value: s.date(goal.startedAt)),
                 if (goal.lastAccumulatedAt != null)
                   _StatRow(
                     label: s.lastPractice,
-                    value: fmt.format(goal.lastAccumulatedAt!),
+                    value: s.date(goal.lastAccumulatedAt!),
                   ),
                 _LastAccumulationRow(goalId: goal.id),
                 if (goal.dailyGoal != null && goal.dailyGoal! > 0) ...[
@@ -195,7 +193,7 @@ class PracticeDetailPage extends StatelessWidget {
                   if (goal.estimatedCompletionDate != null)
                     _StatRow(
                       label: s.estCompletion,
-                      value: fmt.format(goal.estimatedCompletionDate!),
+                      value: s.date(goal.estimatedCompletionDate!),
                     ),
                 ],
                 if (goal.remaining > 0)
@@ -206,7 +204,7 @@ class PracticeDetailPage extends StatelessWidget {
                 if (goal.completedAt != null)
                   _StatRow(
                     label: s.completed,
-                    value: fmt.format(goal.completedAt!),
+                    value: s.date(goal.completedAt!),
                   ),
                 _StatRow(
                   label: s.mala,
@@ -298,14 +296,17 @@ class _StatRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            label,
-            style: GoogleFonts.poppins(
-              color: AppColors.lightTextSecondary,
-              fontSize: 12,
-              letterSpacing: 1,
+          Flexible(
+            child: Text(
+              label,
+              style: GoogleFonts.poppins(
+                color: AppColors.lightTextSecondary,
+                fontSize: 12,
+                letterSpacing: 1,
+              ),
             ),
           ),
+          const SizedBox(width: 16),
           Text(
             value,
             style: GoogleFonts.poppins(

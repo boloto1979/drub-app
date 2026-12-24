@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../../core/l10n/app_strings.dart';
 import '../../../../../core/theme/app_theme.dart';
@@ -226,7 +225,7 @@ class _PracticeFormState extends ConsumerState<PracticeForm> {
               child: PickerField(
                 value: completionDate == null
                     ? '—'
-                    : DateFormat('dd/MM/yyyy').format(completionDate),
+                    : s.date(completionDate),
                 icon: Icons.calendar_today_outlined,
                 onTap: _pickCompletionDate,
               ),
