@@ -231,10 +231,7 @@ class _EditPracticePageState extends ConsumerState<EditPracticePage> {
               keyboardType: TextInputType.number,
               validator: (v) {
                 final n = int.tryParse(v ?? '');
-                if (n == null || n < 0) return s.fieldInvalidNumber;
-                final target = int.tryParse(_targetCtrl.text) ?? 0;
-                if (target > 0 && n > target) return s.fieldInvalidNumber;
-                return null;
+                return (n == null || n < 0) ? s.fieldInvalidNumber : null;
               },
             ),
             const SizedBox(height: 20),
